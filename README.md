@@ -1,4 +1,4 @@
-# AIbusiness
+# Kramlos
 
 One page website in German and English. Plain HTML, CSS and JavaScript. Open `index.html` in a browser.
 
