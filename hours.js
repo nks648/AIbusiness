@@ -8,12 +8,13 @@
   const count = n => new Intl.NumberFormat(german() ? "de-DE" : "en-IE", { maximumFractionDigits: 1 }).format(n);
   const knobs = [...box.querySelectorAll("[role=spinbutton]")], values = {};
   let W = 1, H = 1, dots = [], goal = 0, seen = false, last = 0, timer = 0, busy = true;
-  const mouse = { x: -999, y: -999 };
+  const main = tone("main"), accent = tone("accent"), mouse = { x: -999, y: -999 };
 
   const cost = spring(0, v => { const text = euro(Math.max(0, v)); $("#cost").textContent = text; $("#cost").style.setProperty("--len", text.length); });
+  const names = { people: ["People", "Personen"], hours: ["Hours a week", "Stunden pro Woche"], rate: ["Euros an hour", "Euro pro Stunde"] };
   function write(quick) {
     const { people, hours, rate } = values, days = Math.round(people * hours * WEEKS / DAY), sum = people * hours * WEEKS * rate, jobs = days / (WEEKS * 5);
-    knobs.forEach(k => { const v = values[k.dataset.knob], text = k.dataset.knob === "rate" ? euro(v) : count(v); k.querySelector("b").textContent = text; k.setAttribute("aria-valuenow", v); k.setAttribute("aria-valuetext", text); });
+    knobs.forEach(k => { const v = values[k.dataset.knob], text = k.dataset.knob === "rate" ? euro(v) : count(v); k.querySelector("b").textContent = text; k.setAttribute("aria-label", say(...names[k.dataset.knob])); k.setAttribute("aria-valuenow", v); k.setAttribute("aria-valuetext", text); });
     $("#hour-word").textContent = hours === 1 ? say("hour", "Stunde") : say("hours", "Stunden");
     $("#days").textContent = say(`${count(days)} working days. Each dot is one.`, `${count(days)} Arbeitstage. Jeder Punkt ist einer.`) + (jobs >= 1 ? say(` That is ${count(jobs)} full time jobs.`, ` Das sind ${count(jobs)} volle Stellen.`) : "");
     box.dataset.days = days; goal = days; layout();
@@ -37,7 +38,7 @@
       if (!still) d.r += (d.gr - d.r) * Math.min(1, dt * 9);
       if (Math.abs(d.vx) + Math.abs(d.vy) > 2 || Math.abs(d.gr - d.r) > .05) moving = true;
     }
-    for (const hot of [false, true]) { pen.fillStyle = hot ? "#D11F5A" : "#0B4FE0"; pen.beginPath(); for (const d of dots) if (!!d.hot === hot && d.r > .2) { pen.moveTo(d.x + d.r, d.y); pen.arc(d.x, d.y, d.r, 0, 6.3); } pen.fill(); }
+    for (const hot of [false, true]) { pen.fillStyle = hot ? accent : main; pen.beginPath(); for (const d of dots) if (!!d.hot === hot && d.r > .2) { pen.moveTo(d.x + d.r, d.y); pen.arc(d.x, d.y, d.r, 0, 6.3); } pen.fill(); }
     if (dots.length > goal) dots = dots.filter((d, i) => i < goal || (d.y < H + 20 && d.r > .3 && !still));
     busy = moving;
   }

@@ -4,7 +4,7 @@ import * as THREE from "./lib/three.module.min.js";
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const resting = () => calm.matches || document.documentElement.classList.contains("still");
 export const smooth = v => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
-export const COLOUR = { ink: 0x0c1430, main: 0x0b4fe0, accent: 0xe0245e };
+export const COLOUR = { ink: tone("ink"), main: tone("main"), accent: tone("accent") };
 export const gloss = { roughness: .26, metalness: .25, clearcoat: 1, clearcoatRoughness: .06 };
 
 export function makeRenderer(antialias = true) {

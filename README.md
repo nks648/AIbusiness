@@ -20,7 +20,8 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 English text sits in the HTML. The German text sits next to it in `data-de`. Change both.
 Add `#de` to any address to open the German version.
 Buttons, choices and motion follow the public `apple-design` skill by Emil Kowalski (github.com/emilkowalski/skills).
-Colours sit at the top of `style.css` (`--main`, `--accent`) and in `studio.js` (`COLOUR`). `dots.js`, `hours.js` and `portrait.js` repeat them.
+All colours sit at the top of `style.css`: pine green (`--main`), yamabuki gold (`--accent`), dark gold for words (`--note`), sumi ink and paper tones. The 3D parts and the dots read them from there. Only the tab icon and `social.png` need a separate change.
 Every missing fact is in `[SQUARE BRACKETS]`.
 Each page has a `noindex` tag, so search engines should leave the demo out. Remove it at launch.
+Every page adds a version to its own files, for example `style.css?v=1a2b3c4d`. After you change a file, change that value in all pages. Otherwise phones may mix old and new files.
 Without 3D, or when a visitor asks for less motion, simpler versions appear.

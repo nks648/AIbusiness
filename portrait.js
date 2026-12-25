@@ -43,7 +43,7 @@ for (const frame of document.querySelectorAll("[data-art]")) {
     requestAnimationFrame(draw); const dt = Math.min(100, ms - last); last = ms; if (!seen) return;
     grown = resting() ? 2 : Math.min(2, grown + dt / 1000); pen.clearRect(0, 0, W, H);
     for (const hot of [0, 1]) {
-      pen.fillStyle = hot ? "#D11F5A" : "#0B4FE0"; pen.beginPath();
+      pen.fillStyle = hot ? tone("accent") : tone("main"); pen.beginPath();
       for (const d of dots) {
         const ax = d.x - mouse.x, ay = d.y - mouse.y, far = Math.hypot(ax, ay) + .01, push = resting() ? 0 : Math.exp(-far * far / 5000);
         if (!hot) { d.dx += (ax / far * push * 34 - d.dx) * .14; d.dy += (ay / far * push * 34 - d.dy) * .14; }

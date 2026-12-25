@@ -63,9 +63,9 @@
   const fit = () => {
     const h = $("h1:has([data-stretch])"); if (!h) return;
     const wide = innerWidth >= 760;
-    h.style.fontSize = "100px"; h.classList.add("measure"); h.classList.toggle("line", wide);
-    const longest = Math.max(...$$(wide ? "[data-stretch]" : ".word", h).map(e => e.getBoundingClientRect().width));
-    h.classList.remove("measure");
+    h.style.fontSize = "100px"; h.classList.toggle("line", wide);
+    const edge = e => e.getBoundingClientRect(), lines = $$("[data-stretch]", h).map(e => $$(".word", e));
+    const longest = Math.max(...lines.flatMap(w => wide ? edge(w[w.length - 1]).right - edge(w[0]).left : w.map(e => edge(e).width)));
     h.style.fontSize = Math.min(98 * h.clientWidth / longest, innerWidth * (wide ? .17 : .2), innerHeight * (h.children.length > 1 ? .27 : .3) / h.children.length) + "px";
   };
   later.push(fit); addEventListener("resize", fit); document.fonts.ready.then(fit);
@@ -173,7 +173,7 @@
       const time = resting() ? 0 : picked ? 1050 : 1700; picked = true; flat();
       const r = knot.getBoundingClientRect();
       if (r.top < 70 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - 90, behavior: resting() ? "auto" : "smooth" });
-      if (!time) return;
+      if (!time || hero.classList.contains("live")) return; // The 3D rope times the text itself.
       const panel = panels.find(p => !p.hidden);
       $(".quote", panel).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: time * .45, fill: "backwards" });
       $$("li", panel).forEach((li, i) => $$("h3,p", li).forEach(el => el.animate(

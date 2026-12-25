@@ -222,7 +222,7 @@ function start(hero, trip) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const moving = !resting();
     if (moving) clock += dt;
-    if (straight !== goal) { straight = moving ? Math.min(goal, straight + dt / pull) : goal; dirty = true; }
+    if (straight !== goal) { straight = moving ? Math.min(goal, straight + dt / pull) : goal; hero.style.setProperty("--pull", straight); dirty = true; }
     if (moving) speed.frame(dt * 1000);
     if (trip && shown) { const want = hold(step(), .2); way = moving ? way + (want - way) * Math.min(1, dt * 9) : want; if (Math.abs(way - want) < .001) way = want; hero.closest(".show").dataset.drawn = way; }
     if (!trip && moving && straight < 1) turnTo += dt * .16;
@@ -242,7 +242,7 @@ function start(hero, trip) {
   const sized = new ResizeObserver(() => { dirty = true; }); sized.observe(hero); sized.observe(area);
   if (trip) addEventListener("scroll", () => { dirty = true; }, { passive: true });
   addEventListener("said", () => { dirty = true; });
-  hero.addEventListener("pick", e => { goal = 1; straight = e.detail.first ? 0 : .32; pull = e.detail.first ? 1.9 : 1.6; measure(); dirty = true; });
+  hero.addEventListener("pick", e => { goal = 1; straight = e.detail.first ? 0 : .32; pull = e.detail.first ? 1.9 : 1.6; hero.style.setProperty("--pull", straight); measure(); dirty = true; });
 
   hero.addEventListener("pointerleave", () => { touchTo = 0; });
   // Touch to push, move to tilt, drag to spin, brush the straight rope to pluck it.

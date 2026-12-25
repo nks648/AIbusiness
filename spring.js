@@ -1,3 +1,6 @@
+// The colours from style.css, for everything that draws itself.
+window.tone = name => getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
+
 // One small spring for everything a person can grab. It starts from the current value and speed, so it can change direction at any time.
 // damping 1 = no bounce. response = how fast it reaches the goal, in seconds.
 window.spring = (value, step, done) => {

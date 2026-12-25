@@ -59,7 +59,7 @@ function start() {
     }
     geo.setAttribute("s" + n, new THREE.BufferAttribute(at, 4));
   });
-  const u = { t: { value: 0 }, clock: { value: 0 }, size: { value: 2 }, far: { value: 1 }, deep: { value: 1 }, hand: { value: new THREE.Vector3(0, 0, 0) }, cool: { value: new THREE.Color(0x0c1430).convertLinearToSRGB() }, warm: { value: new THREE.Color(0xe0245e).convertLinearToSRGB() } };
+  const u = { t: { value: 0 }, clock: { value: 0 }, size: { value: 2 }, far: { value: 1 }, deep: { value: 1 }, hand: { value: new THREE.Vector3(0, 0, 0) }, cool: { value: new THREE.Color(tone("ink")).convertLinearToSRGB() }, warm: { value: new THREE.Color(tone("accent")).convertLinearToSRGB() } };
   const list = [...panels.keys()];
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, depthWrite: false,
