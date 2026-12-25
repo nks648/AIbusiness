@@ -6,292 +6,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="We learn how your company works, find where AI helps, and build it with your team. The first call takes 20 minutes and is free." data-de="Wir verstehen Ihr Unternehmen, finden sinnvolle Aufgaben für KI und setzen sie mit Ihrem Team um. Das erste Gespräch dauert 20 Minuten und ist kostenlos.">
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Website of an AI consultancy for mid size companies. Visitors pick a business problem and see the cause, the AI solution, the first step and how to measure it. They can also turn a job note into an offer, compare online and private AI, see three packages and book a call. White page with large teal type, in English and German.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:site_name" content="[COMPANY NAME]">
-<meta property="og:title" content="First your business. Then AI.">
-<meta property="og:description" content="We learn how your company works, find where AI helps, and build it with your team. The first call takes 20 minutes and is free.">
-<meta property="og:url" content="https://nks648.github.io/AIbusiness/">
-<meta property="og:image" content="https://nks648.github.io/AIbusiness/social.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="First your business. Then AI.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B7285'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="First your business. Then AI."><meta property="og:description" content="We learn how your company works, find where AI helps, and build it with your team. The first call takes 20 minutes and is free."><meta property="og:url" content="https://nks648.github.io/AIbusiness/"><meta property="og:image" content="https://nks648.github.io/AIbusiness/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B7285'/%3E%3Cpath d='M4 16c6-14 10 14 16 0s6 0 8 0' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#content" data-de="Zum Inhalt">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="index.html" data-page="index.html">[COMPANY NAME]</a>
-<nav>
-<a href="#approach" data-de="Vorgehen">Approach</a>
-<a href="#solutions" data-de="Lösungen">Solutions</a>
-<a href="#packages" data-de="Pakete">Packages</a>
-</nav>
-<a class="btn book mini" href="#contact" data-de="Gespräch buchen">Book a call</a>
-<button class="lang" type="button" lang="de">Deutsch</button>
+<nav id="nav"><a href="index.html" data-page="index.html" aria-current="page" data-de="Start">Home</a><a href="about.html" data-page="about.html" data-de="Über uns">About</a><a href="services.html" data-page="services.html" data-de="Leistungen">Services</a><a href="packages.html" data-page="packages.html" data-de="Pakete">Packages</a><a href="news.html" data-page="news.html" data-de="Neues">News</a><a href="contact.html" data-page="contact.html" data-de="Kontakt">Contact</a></nav>
+<button class="lang" type="button" lang="de">DE</button>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav"><i></i><span class="vh" data-de="Menü">Menu</span></button>
 </div></header>
-<main id="content">
+<main id="content" tabindex="-1">
 
-<section class="hero"><div class="wrap">
-<h1 class="two"><span data-de="Erst Ihr Unternehmen.">First your business.</span> <span data-de="Dann KI.">Then AI.</span></h1>
-<p class="lead" data-de="Wir verstehen Ihr Unternehmen, finden sinnvolle Aufgaben für KI und setzen sie mit Ihrem Team um.">We learn how your company works, find where AI helps, and build it with your team.</p>
-<a class="btn book" href="#contact" data-de="20 Minuten kostenlos sprechen">Book a free 20 minute call</a>
-</div></section>
-
-<section id="plan">
-<div class="wrap">
-<h2 data-de="Was bremst Sie?">What slows you down?</h2>
-<div class="picks">
-<button type="button" aria-pressed="false" aria-controls="p-offers" id="pick-offers" data-de="Langsame Angebote">Slow offers</button>
-<button type="button" aria-pressed="false" aria-controls="p-knowledge" id="pick-knowledge" data-de="Verlorenes Wissen">Lost knowledge</button>
-<button type="button" aria-pressed="false" aria-controls="p-invoices" id="pick-invoices" data-de="Prüfen von Hand">Manual checking</button>
-<button type="button" aria-pressed="false" aria-controls="p-private" id="pick-private" data-de="Vertrauliche Daten">Confidential data</button>
-<button type="button" aria-pressed="false" aria-controls="p-start" id="pick-start" data-de="Kein klarer Anfang">No clear start</button>
-</div>
-</div>
-<div class="knot">
-<svg aria-hidden="true"><path/></svg>
-<ul class="mess">
-<li data-de="Mails">Emails</li>
-<li data-de="Tabellen">Spreadsheets</li>
-<li data-de="Anrufe">Phone calls</li>
-<li data-de="Alte Ordner">Old folders</li>
-<li data-de="Notizzettel">Sticky notes</li>
-</ul>
-<div class="wrap" aria-live="polite">
-<div class="panel" id="p-offers">
-<p class="quote" data-de="Unsere Angebote dauern zu lange.">Our offers take too long.</p>
-<ol class="path">
-<li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Preise, Texte und alte Angebote liegen an verschiedenen Orten.">Prices, texts and past offers sit in different places.</p></li>
-<li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie erstellt einen Entwurf aus Anfrage, Preisliste und ähnlichen Angeboten.">It prepares a draft from the request, your price list and similar offers.</p></li>
-<li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Zehn alte Angebote nachbauen und mit den Originalen vergleichen.">Rebuild ten past offers and compare them with the originals.</p></li>
-<li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Stunden von der Anfrage bis zum gesendeten Angebot.">Hours from request to sent offer.</p></li>
-</ol>
-</div>
-<div class="panel" id="p-knowledge">
-<p class="quote" data-de="Nur zwei Leute kennen die Antwort.">Only two people know the answer.</p>
-<ol class="path">
-<li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Wissen steckt in Köpfen, Mails und alten Ordnern.">Knowledge lives in heads, emails and old folders.</p></li>
-<li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie beantwortet Fragen aus Ihren Unterlagen und zeigt die Quelle.">It answers questions from your own documents and shows the source.</p></li>
-<li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Die 30 häufigsten Fragen aus Ihrem Team sammeln.">Collect the 30 questions your team asks most often.</p></li>
-<li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Anteil der Fragen, die ohne Rückfrage richtig beantwortet sind.">Share of questions answered correctly without a colleague.</p></li>
-</ol>
-</div>
-<div class="panel" id="p-invoices">
-<p class="quote" data-de="Wir prüfen jede Rechnung von Hand.">We check every invoice by hand.</p>
-<ol class="path">
-<li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Bestellung, Lieferung und Rechnung werden nicht automatisch verglichen.">Orders, deliveries and invoices are not compared automatically.</p></li>
-<li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie liest jede Rechnung, vergleicht sie mit der Bestellung und markiert Abweichungen.">It reads each invoice, compares it with the order and marks differences.</p></li>
-<li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Einen Lieferanten mit den Rechnungen vom letzten Monat testen.">Test one supplier with invoices from last month.</p></li>
-<li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Minuten pro Rechnung und übersehene Abweichungen.">Minutes per invoice and differences missed.</p></li>
-</ol>
-</div>
-<div class="panel" id="p-private">
-<p class="quote" data-de="Unsere Daten dürfen das Haus nicht verlassen.">Our data must not leave the company.</p>
-<ol class="path">
-<li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Ihr Team kann KI über das Internet für diese Arbeit nicht nutzen.">Your team cannot use AI services on the internet for this work.</p></li>
-<li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie läuft auf Ihren eigenen Servern, ohne fremden Anbieter von KI.">It runs on your own servers, without an outside AI provider.</p></li>
-<li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Eine Aufgabe auswählen und auf einem getrennten Rechner testen.">Choose one task and test it on a separate computer.</p></li>
-<li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Qualität der Ergebnisse im Vergleich mit Ihrem Team.">Quality of the results compared with your team.</p></li>
-</ol>
-</div>
-<div class="panel" id="p-start">
-<p class="quote" data-de="Wir wissen nicht, wo wir anfangen sollen.">We do not know where to start.</p>
-<ol class="path">
-<li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Es gibt viele Ideen, aber niemand hat sie verglichen.">There are many ideas, but nobody has compared them.</p></li>
-<li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Vielleicht noch nichts. Manche Probleme brauchen zuerst einen besseren Ablauf.">Perhaps nothing yet. Some problems need a better process first.</p></li>
-<li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Die fünf Aufgaben mit dem größten Zeitaufwand aufschreiben.">List the five tasks that cost your teams the most time.</p></li>
-<li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Stunden pro Monat für jede Aufgabe, bevor Sie etwas kaufen.">Hours per month for each task, before you buy anything.</p></li>
-</ol>
-</div>
-</div>
-</div>
-<p class="fine wrap" data-de="Wählen Sie ein Problem und sehen Sie, wie wir anfangen würden. Das sind typische Beispiele.">Pick a problem to see how we would start. These are typical examples.</p>
+<section class="hero home" data-rope="knot">
+<div class="wrap front"><h1><span data-stretch data-de="Erst Ihr Unternehmen.">First your business.</span> <span data-stretch data-de="Dann KI.">Then AI.</span></h1></div>
+<div class="knot" id="plan" tabindex="-1"><svg aria-hidden="true"><path/></svg><ul class="mess" aria-hidden="true"><li data-de="Mails">Emails</li><li data-de="Tabellen">Spreadsheets</li><li data-de="Anrufe">Phone calls</li><li data-de="Alte Ordner">Old folders</li><li data-de="Notizzettel">Sticky notes</li></ul><div class="wrap"><div class="panel" id="p-offers"><p class="quote" data-de="„Unsere Angebote dauern zu lange.“">“Our offers take too long.”</p><ol class="path"><li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Preise, Texte und alte Angebote liegen an verschiedenen Orten.">Prices, texts and past offers sit in different places.</p></li><li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie erstellt einen Entwurf aus Anfrage, Preisliste und ähnlichen Angeboten.">It prepares a draft from the request, your price list and similar offers.</p></li><li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Zehn alte Angebote nachbauen und mit den Originalen vergleichen.">Rebuild ten past offers and compare them with the originals.</p></li><li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Stunden von der Anfrage bis zum Angebot.">Hours from request to sent offer.</p></li></ol></div><div class="panel" id="p-knowledge"><p class="quote" data-de="„Nur zwei Personen kennen die Antwort.“">“Only two people know the answer.”</p><ol class="path"><li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Wissen steckt in Köpfen, Mails und alten Ordnern.">Knowledge lives in heads, emails and old folders.</p></li><li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie beantwortet Fragen aus Ihren Unterlagen und zeigt die Quelle.">It answers questions from your own documents and shows the source.</p></li><li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Die 30 häufigsten Fragen Ihres Teams sammeln.">Collect the 30 questions your team asks most often.</p></li><li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Anteil richtiger Antworten ohne Hilfe von Kollegen.">Share of questions answered correctly without a colleague.</p></li></ol></div><div class="panel" id="p-invoices"><p class="quote" data-de="„Wir prüfen jede Rechnung von Hand.“">“We check every invoice by hand.”</p><ol class="path"><li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Bestellung, Lieferung und Rechnung werden nicht automatisch verglichen.">Orders, deliveries and invoices are not compared automatically.</p></li><li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie liest jede Rechnung, vergleicht sie mit der Bestellung und markiert Abweichungen.">It reads each invoice, compares it with the order and marks differences.</p></li><li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Einen Lieferanten mit Rechnungen vom letzten Monat testen.">Test one supplier with invoices from last month.</p></li><li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Minuten pro Rechnung und übersehene Abweichungen.">Minutes per invoice and differences missed.</p></li></ol></div><div class="panel" id="p-private"><p class="quote" data-de="„Unsere Daten dürfen das Haus nicht verlassen.“">“Our data must not leave the company.”</p><ol class="path"><li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Ihr Team darf dafür keine KI im Internet nutzen.">Your team cannot use AI services on the internet for this work.</p></li><li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Sie läuft auf Ihren eigenen Servern, ohne fremden Anbieter.">It runs on your own servers, without an outside AI provider.</p></li><li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Eine Aufgabe wählen und auf einem getrennten Rechner testen.">Choose one task and test it on a separate computer.</p></li><li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Qualität der Ergebnisse im Vergleich zu Ihrem Team.">Quality of the results compared with your team.</p></li></ol></div><div class="panel" id="p-start"><p class="quote" data-de="„Wir wissen nicht, wo wir anfangen sollen.“">“We do not know where to start.”</p><ol class="path"><li><i></i><h3 data-de="Mögliche Ursache">Likely cause</h3><p data-de="Es gibt viele Ideen, aber niemand hat sie verglichen.">There are many ideas, but nobody has compared them.</p></li><li><i></i><h3 data-de="Was KI leisten kann">What AI can do</h3><p data-de="Vielleicht noch nichts. Manche Probleme brauchen zuerst einen besseren Ablauf.">Perhaps nothing yet. Some problems need a better process first.</p></li><li><i></i><h3 data-de="Erster Schritt">First step</h3><p data-de="Die fünf Aufgaben mit dem größten Zeitaufwand aufschreiben.">List the five tasks that cost your teams the most time.</p></li><li><i></i><h3 data-de="So messen Sie es">How to measure it</h3><p data-de="Stunden pro Monat für jede Aufgabe, bevor Sie etwas kaufen.">Hours per month for each task, before you buy anything.</p></li></ol></div></div></div>
+<div class="wrap front low"><div><p class="lead" data-de="Wir verstehen Ihr Unternehmen, finden sinnvolle Aufgaben für KI und setzen sie mit Ihrem Team um.">We learn how your company works, find where AI helps, and build it with your team.</p><a class="btn book" href="contact.html" data-page="contact.html" data-de="20 Minuten kostenlos sprechen">Book a free 20 minute call</a></div><div><h2 class="small" data-de="Was bremst Sie?">What slows you down?</h2><div class="picks" id="plan-picks"><button class="pick" type="button" id="pick-offers" aria-pressed="false" data-de="Langsame Angebote">Slow offers</button><button class="pick" type="button" id="pick-knowledge" aria-pressed="false" data-de="Verlorenes Wissen">Lost knowledge</button><button class="pick" type="button" id="pick-invoices" aria-pressed="false" data-de="Prüfen von Hand">Manual checking</button><button class="pick" type="button" id="pick-private" aria-pressed="false" data-de="Vertrauliche Daten">Confidential data</button><button class="pick" type="button" id="pick-start" aria-pressed="false" data-de="Kein klarer Anfang">No clear start</button></div><p class="fine" data-de="Wählen Sie ein Problem und ziehen Sie den Knoten glatt. Das sind typische Beispiele.">Pick a problem and pull the knot straight. These are typical examples.</p></div></div>
 </section>
-
-<section class="say-it"><div class="wrap">
-<p data-de="Kaufen Sie keine KI.">Do not buy AI.</p>
-<p class="on" data-de="Lösen Sie ein Problem.">Solve a problem.</p>
-</div></section>
-
-<section id="approach"><div class="wrap">
-<h2 data-de="Wir fragen, bevor wir bauen.">We ask before we build.</h2>
-<p class="lead" data-de="KI hilft nur, wenn sie zu Ihrer Arbeit passt. Deshalb steht die Arbeit am Anfang.">AI only helps when it fits the way you work. So the work comes first.</p>
-<ol class="steps">
-<li><h3 data-de="Verstehen">Understand</h3><p data-de="Wir sprechen mit den Menschen, die die Arbeit machen. Wir sehen, wo Zeit und Geld verloren gehen.">We talk to the people who do the work. We see where time and money are lost.</p></li>
-<li><h3 data-de="Entscheiden">Decide</h3><p data-de="Wir vergleichen die Möglichkeiten mit Ihnen. Wir sagen auch, wo KI die falsche Wahl ist.">We compare the options with you. We also say where AI is the wrong choice.</p></li>
-<li><h3 data-de="Umsetzen">Build</h3><p data-de="Wir beginnen mit einem Ablauf und testen ihn mit echten Fällen.">We start with one process and test it with real cases.</p></li>
-<li><h3 data-de="Begleiten">Support</h3><p data-de="Wir schulen Ihr Team, prüfen die Ergebnisse und verbessern die Lösung.">We train your team, check the results and improve the solution.</p></li>
-</ol>
-</div></section>
-
-<section id="example"><div class="wrap">
-<h2 data-de="Aus einer Notiz wird ein Angebot.">A note becomes an offer.</h2>
-<p class="lead" data-de="Beispiel aus der Gebäudetechnik. Name und Preise sind erfunden.">Example from a building services company. The name and prices are made up.</p>
-<div class="stage" data-view="note">
-<div class="phone">
-<div class="note">
-<span data-k="kunde" data-de="Müller,">Müller,</span>
-<span data-k="ort" data-de="Bad OG,">bath upstairs,</span>
-<span data-k="grund" data-de="Waschtisch undicht,">basin leaks,</span>
-<span data-k="neu" data-de="neu">new one</span>
-<span data-k="armatur" data-de="+ Armatur,">+ tap,</span>
-<span data-k="zeit" data-de="3 Std,">3 hrs,</span>
-<span data-k="fahrt" data-de="Anfahrt">travel</span>
-</div>
-</div>
-<div class="tablet">
-<div class="blank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="offer">
-<h3 class="late" data-de="Angebot">Offer</h3>
-<dl class="who">
-<div><dt class=late data-de="Kunde">Customer</dt><dd data-k=kunde data-de="Müller">Müller</dd></div>
-<div><dt class=late data-de="Ort">Place</dt><dd data-k=ort data-de="Bad, Obergeschoss">Bathroom, upstairs</dd></div>
-<div><dt class=late data-de="Grund">Reason</dt><dd data-k=grund data-de="Waschtisch undicht">Washbasin leaks</dd></div>
-</dl>
-<ul class="lines">
-<li><span data-k=neu data-de="Waschtisch, 1 Stück">Washbasin, 1 piece</span><b class=late data-de="210,00 €">€210.00</b></li>
-<li><span data-k=armatur data-de="Armatur, 1 Stück">Tap, 1 piece</span><b class=late data-de="145,00 €">€145.00</b></li>
-<li><span data-k=zeit data-de="Arbeitszeit, 3 Stunden zu 68,00 €">Labour, 3 hours at €68.00</span><b class=late data-de="204,00 €">€204.00</b></li>
-<li><span data-k=fahrt data-de="Anfahrt">Travel</span><b class=late data-de="35,00 €">€35.00</b></li>
-</ul>
-<dl class="sum">
-<div class="late"><dt data-de="Netto">Net</dt><dd data-de="594,00 €">€594.00</dd></div>
-<div class="late"><dt data-de="MwSt. 19 %">VAT 19%</dt><dd data-de="112,86 €">€112.86</dd></div>
-<div class="late total"><dt data-de="Gesamt">Total</dt><dd data-de="706,86 €">€706.86</dd></div>
-</dl>
-<p class="check late" data-de="Bitte prüfen: Termin fehlt">Please check: no date yet</p>
-</div>
-</div>
-</div>
-<button class="btn" id="demo" type="button">Create the offer</button>
-<p id="said" class="skip" role="status"></p>
-<p class="lead" data-de="KI macht Fehler. Deshalb prüft Ihr Team jedes Ergebnis, bevor es das Unternehmen verlässt.">AI makes mistakes. So your team checks every result before it leaves the company.</p>
-</div></section>
-
-<section id="solutions"><div class="wrap">
-<h2 data-de="Gemacht für Montagmorgen.">Made for Monday morning.</h2>
-<p class="lead" data-de="Praktische Hilfe für den Alltag. Alle Angaben hier sind erfundene Beispiele.">Practical help for daily work. All details here are made up examples.</p>
-<div class="tiles">
-<article class="wide">
-<h3 data-de="Fragen Sie Ihre Unterlagen.">Ask your own documents.</h3>
-<div class="show screen chat">
-<p class="ask" data-de="Wie oft muss Pumpe P200 gewartet werden?">How often does pump P200 need service?</p>
-<p class="say" data-de="Alle sechs Monate.">Every six months.</p>
-<p class="fine" data-de="Quelle: Wartungshandbuch, Seite 12">Source: service manual, page 12</p>
-</div>
-</article>
-<article>
-<h3 data-de="Jede Abweichung sehen.">Catch every difference.</h3>
-<div class="show papers">
-<div><span data-de="Bestellung">Order</span><b data-de="480,00 €">€480.00</b></div>
-<div><span data-de="Rechnung">Invoice</span><b data-de="520,00 €">€520.00</b><em data-de="40,00 € zu viel">€40.00 too much</em></div>
-</div>
-</article>
-<article>
-<h3 data-de="Schneller antworten.">Reply in less time.</h3>
-<div class="show screen mail">
-<p class="fine" data-de="Wo bleibt meine Lieferung?">Where is my delivery?</p>
-<p data-de="Guten Tag Frau Weber, Ihre Lieferung kommt am Dienstag.">Hello Ms Weber, your delivery arrives on Tuesday.</p>
-<p class="stamp" data-de="Entwurf. Ihr Team sendet ihn.">Draft. Your team sends it.</p>
-</div>
-</article>
-<article class="wide">
-<h3 data-de="Bestellen, bevor es fehlt.">Order before you run out.</h3>
-<div class="show plan-days">
-<div class="days" aria-hidden="true"><span>1</span><span>2</span><span class=now>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class=next>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
-<ul>
-<li class="now" data-de="Filter: heute bestellen">Filter: order today</li>
-<li class="next" data-de="Ventil: nächste Woche bestellen">Valve: order next week</li>
-</ul>
-</div>
-</article>
-</div>
-</div></section>
-
-<section id="private"><div class="wrap">
-<h2 data-de="Ihre KI kann im Haus bleiben.">Your AI can stay in house.</h2>
-<p class="lead" data-de="Manche Daten sollen Ihr Unternehmen nie verlassen. Dafür richten wir KI auf Servern ein, die Sie kontrollieren.">Some data should never leave your company. For that work, we set up AI on servers you control.</p>
-<div class="picks">
-<button type="button" data-route="private" aria-pressed="true" data-de="Private KI">Private AI</button>
-<button type="button" data-route="internet" aria-pressed="false" data-de="KI über das Internet">AI over the internet</button>
-</div>
-<div class="map" data-route="private">
-<p class="node away" data-de="Anbieter von KI">AI provider</p>
-<i class="way out"><b></b></i>
-<div class="house">
-<p class="fine" data-de="Ihr Unternehmen">Your company</p>
-<p class="node doc" data-de="Ihr Dokument">Your document</p>
-<i class="way in"><b></b></i>
-<p class="node own" data-de="Ihr Server">Your server</p>
-</div>
-</div>
-<div class="told" role="status">
-<p class="private" data-de="Ihre Texte bleiben auf Servern, die Sie kontrollieren.">Your texts stay on servers you control.</p>
-<p class="internet" data-de="Ihre Texte gehen an den Anbieter, den wir gemeinsam auswählen.">Your texts go to the provider we choose together.</p>
-</div>
-<table class="compare">
-<thead><tr><td></td><th scope="col" data-de="KI über das Internet">AI over the internet</th><th scope="col" data-de="Private KI">Private AI</th></tr></thead>
-<tbody>
-<tr><th scope=row data-de="Was kann sie gut?">What is it good at?</th><td><span class=tag data-de="Über das Internet">Over the internet</span><span data-de="Auch lange und schwierige Aufgaben">Long and difficult tasks too</span></td><td><span class=tag data-de="Privat">Private</span><span data-de="Klare Aufgaben, die sich wiederholen">Clear tasks that repeat</span></td></tr>
-<tr><th scope=row data-de="Was brauchen Sie?">What do you need?</th><td><span class=tag data-de="Über das Internet">Over the internet</span><span data-de="Ein Konto beim Anbieter">An account with the provider</span></td><td><span class=tag data-de="Privat">Private</span><span data-de="Eigene Hardware: [HARDWARE COSTS]">Your own hardware: [HARDWARE COSTS]</span></td></tr>
-</tbody>
-</table>
-<p class="lead" data-de="Private KI können Sie zu Umsetzen und Ausbauen dazunehmen. Preis: [PRICE PRIVATE AI]">You can add private AI to Build and Scale. Price: [PRICE PRIVATE AI]</p>
-</div></section>
-
-<section id="packages"><div class="wrap">
-<h2 class="two"><span data-de="Klein anfangen.">Start small.</span> <span data-de="Mit Belegen wachsen.">Grow with proof.</span></h2>
-<p class="lead" data-de="Jedes Paket steht für sich. Sie entscheiden nach jedem neu.">Each package stands alone. You decide after each one.</p>
-<ul class="packs">
-<li><svg viewBox="0 0 164 80" aria-hidden="true"><circle cx="12" cy="40" r="9"/></svg><h3 data-de="Entdecken">Discover</h3><p data-de="Wissen, wo sich KI lohnt.">Know where AI is worth it.</p><p class="price">[PRICE DISCOVER]</p><ul><li data-de="Gespräche mit Ihren Teams">Interviews with your teams</li><li data-de="Überblick über Ihre wichtigsten Abläufe">Overview of your most important processes</li><li data-de="Rangliste der Möglichkeiten für KI">Ranked list of AI opportunities</li><li data-de="Klare Empfehlung, auch wo KI nicht passt">Clear advice, including where to avoid AI</li></ul></li>
-<li><svg viewBox="0 0 164 80" aria-hidden="true"><path d="M12 40H76"/><circle cx="12" cy="40" r="9"/><circle cx="76" cy="40" r="9"/></svg><h3 data-de="Umsetzen">Build</h3><p data-de="Eine Lösung in den Alltag bringen.">Put one solution into daily work.</p><p class="price">[PRICE BUILD]</p><ul><li data-de="Eine fertige Lösung für einen Ablauf">One working solution for one process</li><li data-de="Verbindung mit Ihren Systemen, wo das möglich ist">Connection to your current systems where possible</li><li data-de="Tests mit echten Fällen aus Ihrem Unternehmen">Tests with real cases from your company</li><li data-de="Schulung für das Team, das damit arbeitet">Training for the team that uses it</li></ul></li>
-<li><svg viewBox="0 0 164 80" aria-hidden="true"><path d="M12 40H76L132 12M76 40L132 68M76 40H150"/><circle cx="12" cy="40" r="9"/><circle cx="76" cy="40" r="9"/><circle cx="132" cy="12" r="9"/><circle cx="150" cy="40" r="9"/><circle cx="132" cy="68" r="9"/></svg><h3 data-de="Ausbauen">Scale</h3><p data-de="KI im ganzen Unternehmen nutzen.">Use AI across the company.</p><p class="price">[PRICE SCALE]</p><ul><li data-de="Weitere Abläufe, einer nach dem anderen">More processes, one after another</li><li data-de="Klare Regeln für den sicheren Einsatz">Clear rules for safe use</li><li data-de="Regelmäßige Prüfung der Ergebnisse">Regular review of the results</li><li data-de="Laufende Betreuung">Ongoing support</li></ul></li>
-</ul>
-<a class="btn book" href="#contact" data-de="20 Minuten kostenlos sprechen">Book a free 20 minute call</a>
-</div></section>
-
-<section id="about"><div class="wrap">
-<p class="photo">[PHOTO]</p>
-<div>
-<h2 data-de="Sie arbeiten mit einem Menschen, der Ihren Fall kennt.">You work with one person who knows your case.</h2>
-<p class="quote">[FOUNDER NAME]</p>
-<p class="lead">[FOUNDER BACKGROUND]</p>
-</div>
-</div></section>
-
-<section id="questions"><div class="wrap">
-<h2 data-de="Häufige Fragen.">Common questions.</h2>
-<div class="faq">
-<details><summary data-de="Was passiert mit unseren Daten?">What happens to our data?</summary><div><p data-de="Vor dem Start klären wir, welche Daten ein Programm verarbeitet und wo sie liegen. Das halten wir schriftlich fest.">Before we start, we agree which data a program uses and where it is stored. We put this in writing.</p><p data-de="Für vertrauliche Daten kann die KI auf Ihren eigenen Servern laufen.">For confidential data, the AI can run on your own servers.</p><p data-de="Programme, die wir einsetzen: [TOOLS AND DATA LOCATION]">Programs we use: [TOOLS AND DATA LOCATION]</p><p data-de="Vertrag zur Verarbeitung Ihrer Daten: [DATA PROCESSING AGREEMENT]">Agreement on how your data is processed: [DATA PROCESSING AGREEMENT]</p></div></details>
-<details><summary data-de="Was kostet das?">What does it cost?</summary><div><p data-de="Das erste Gespräch ist kostenlos. Die Preise stehen bei den Paketen.">The first call is free. The prices are listed with the packages.</p><p data-de="Gebühren für die Programme: [TOOL COSTS]">Fees for the programs: [TOOL COSTS]</p></div></details>
-<details><summary data-de="Wie viel Zeit braucht unser Team?">How much time does our team need?</summary><div><p data-de="Wir brauchen Zeit mit den Menschen, die die Arbeit machen, und Beispiele aus ihrem Alltag.">We need time with the people who do the work, and examples from their daily tasks.</p><p data-de="Üblicher Zeitaufwand pro Paket: [CLIENT TIME]">Typical time per package: [CLIENT TIME]</p></div></details>
-<details><summary data-de="Können wir unsere Software behalten?">Can we keep our current software?</summary><div><p data-de="Das prüfen wir zu Beginn. Wir nutzen bestehende Programme und verkaufen keine eigene Software.">We check this at the start. We use existing programs and do not sell our own software.</p><p data-de="Wir sagen Ihnen offen, wenn etwas nicht zusammenpasst.">We tell you openly when something does not work together.</p></div></details>
-<details><summary data-de="Arbeiten Sie auch außerhalb von Deutschland?">Do you work outside Germany?</summary><div><p data-de="Wir sitzen in München und können aus der Ferne auf Deutsch und Englisch arbeiten.">We are based in Munich and can work remotely in English and German.</p><p data-de="Länder, in denen wir arbeiten: [COUNTRIES]">Countries we serve: [COUNTRIES]</p></div></details>
-</div>
-</div></section>
-
-<section id="contact"><div class="line"></div><div class="wrap">
-<h2 class="two"><span data-de="20 Minuten.">20 minutes.</span> <span data-de="Eine ehrliche Antwort.">One honest answer.</span></h2>
-<p class="lead" data-de="Nennen Sie uns Ihr größtes Problem. Wir sagen Ihnen, ob KI dafür das richtige Mittel ist.">Tell us your biggest problem. We tell you if AI is the right tool for it.</p>
-<a class="btn book" href="#contact" data-de="20 Minuten kostenlos sprechen">Book a free 20 minute call</a>
-<div class="reach">
-<p id="nolink"><span data-de="Der Link zur Buchung folgt hier:">The booking link goes here:</span> [BOOKING LINK]</p>
-<p>[EMAIL]</p>
-<p>[PHONE]</p>
-</div>
-</div></section>
+<section class="show" id="look"><h2 class="vh"><span data-de="Was KI für Sie tun kann">What AI can do for you</span></h2><div class="room"><ol><li data-object="ask"><div class="wrap"><h3 data-de="Antworten">Answers</h3><p data-de="Fragen Sie Ihre Unterlagen. Sehen Sie die Quelle.">Ask your own documents. See the source.</p><a class="btn line" href="services.html" data-page="services.html" data-at="try"><span data-de="Ausprobieren">Try it</span><span class="vh" data-de=": Antworten">: Answers</span></a></div></li><li data-object="offer"><div class="wrap"><h3 data-de="Angebote">Offers</h3><p data-de="Aus einer kurzen Notiz wird ein ganzer Entwurf.">A short note becomes a full draft.</p><a class="btn line" href="services.html" data-page="services.html" data-at="example"><span data-de="Ausprobieren">Try it</span><span class="vh" data-de=": Angebote">: Offers</span></a></div></li><li data-object="check"><div class="wrap"><h3 data-de="Prüfung">Checks</h3><p data-de="Zwei Papiere. Eine Abweichung. Gefunden.">Two papers. One difference. Found.</p><a class="btn line" href="services.html" data-page="services.html" data-at="try"><span data-de="Ausprobieren">Try it</span><span class="vh" data-de=": Prüfung">: Checks</span></a></div></li><li data-object="stock"><div class="wrap"><h3 data-de="Planung">Planning</h3><p data-de="Bestellen, bevor das Regal leer ist.">Order before the shelf is empty.</p><a class="btn line" href="services.html" data-page="services.html" data-at="try"><span data-de="Ausprobieren">Try it</span><span class="vh" data-de=": Planung">: Planning</span></a></div></li><li data-object="house"><div class="wrap"><h3 data-de="Private KI">Private AI</h3><p data-de="Ihre Daten bleiben in Ihrem Haus.">Your data stays in your house.</p><a class="btn line" href="services.html" data-page="services.html" data-at="private"><span data-de="Ausprobieren">Try it</span><span class="vh" data-de=": Private KI">: Private AI</span></a></div></li></ol><i class="bar" aria-hidden="true"></i></div></section>
+<section><div class="wrap"><p class="light big" data-de="Ein Programm kennt weder Ihre Kunden noch Ihre Preise noch Ihre Leute. Deshalb fangen wir dort an. Wir hören zu, sehen bei der Arbeit zu und suchen die Stunde, die niemand mehr verlieren will. Dann sprechen wir über KI.">A tool does not know your customers, your prices or your people. So we start with them. We listen, we watch the work, and we look for the hour nobody wants to lose again. Then we talk about AI.</p></div></section>
+<section class="ruled"><div class="wrap sectors"><h2 class="small" data-de="Was fragt Ihr Team jeden Tag?">What does your team ask every day?</h2><div class="picks"><button class="pick" type="button" data-shows="sector:making" data-de="Produktion">Manufacturing</button><button class="pick" type="button" data-shows="sector:building" data-de="Gebäudetechnik">Building services</button><button class="pick" type="button" data-shows="sector:moving" data-de="Logistik">Logistics</button><button class="pick" type="button" data-shows="sector:selling" data-de="Großhandel">Wholesale</button><button class="pick" type="button" data-shows="sector:advising" data-de="Dienstleistung">Professional services</button></div><div class="answer" aria-live="polite"><div data-shown="sector:making"><p class="big" data-de="Welche Maschine braucht als Nächstes eine Wartung?">Which machine needs service next?</p><p class="lead" data-de="Erster Test: die Handbücher fragen statt einen Kollegen.">First test: ask your service manuals instead of a colleague.</p></div><div data-shown="sector:building"><p class="big" data-de="Kann der Kunde das Angebot heute haben?">Can the customer have the offer today?</p><p class="lead" data-de="Erster Test: aus Notizen von der Baustelle Entwürfe machen.">First test: turn site notes into draft offers.</p></div><div data-shown="sector:moving"><p class="big" data-de="Wo bleibt meine Lieferung?">Where is my delivery?</p><p class="lead" data-de="Erster Test: Antworten auf die zehn häufigsten Fragen vorbereiten.">First test: prepare replies to the ten most common questions.</p></div><div data-shown="sector:selling"><p class="big" data-de="Warum ist diese Rechnung höher als die Bestellung?">Why is this invoice higher than the order?</p><p class="lead" data-de="Erster Test: die Rechnungen eines Lieferanten vergleichen.">First test: compare the invoices of one supplier.</p></div><div data-shown="sector:advising"><p class="big" data-de="Wer hat das schon einmal gelöst?">Who has solved this before?</p><p class="lead" data-de="Erster Test: zehn fertige Projekte mit Fragen durchsuchen.">First test: search ten finished projects by question.</p></div></div><p class="fine" data-de="Das sind Beispiele, keine Kundenprojekte.">These are examples, not client projects.</p></div></section>
+<section class="ruled"><div class="wrap chase"><h2 data-de="Kaufen Sie keine KI. Lösen Sie ein Problem.">Do not buy AI. Solve a problem.</h2><p class="lead" data-de="Versuchen Sie ruhig den ersten Knopf.">Go on, try the first button.</p><div class="two"><button class="btn" id="buy" type="button" data-de="KI kaufen">Buy AI</button><a class="btn" href="#plan" data-de="Problem lösen">Solve a problem</a></div><p id="shy-says" role="status"></p></div></section>
+<section class="ruled"><div class="wrap"><h2 class="small" data-de="Neues">News</h2><ul class="rows"><li><a href="news.html" data-page="news.html" data-at="questions"><span>[DATE]</span><b data-de="Drei Fragen vor dem Kauf von KI">Three questions before you buy AI</b><i aria-hidden="true"></i></a></li><li><a href="news.html" data-page="news.html" data-at="wrong"><span>[DATE]</span><b data-de="Wann KI die falsche Wahl ist">When AI is the wrong choice</b><i aria-hidden="true"></i></a></li><li><a href="news.html" data-page="news.html" data-at="needs"><span>[DATE]</span><b data-de="Was private KI braucht">What private AI needs</b><i aria-hidden="true"></i></a></li></ul></div></section>
+<section class="end"><div class="wrap"><h2><span data-de="20 Minuten.">20 minutes.</span> <span data-de="Eine ehrliche Antwort.">One honest answer.</span></h2><div class="intro"><p class="lead" data-de="Nennen Sie uns Ihr größtes Problem. Wir sagen Ihnen, ob KI das richtige Mittel ist.">Tell us your biggest problem. We tell you if AI is the right tool for it.</p><a class="btn book" href="contact.html" data-page="contact.html" data-de="20 Minuten kostenlos sprechen">Book a free 20 minute call</a></div></div></section>
 </main>
+<div class="dock" ><button id="pause" type="button" aria-pressed="false"><span class="vh" data-de="Bewegung anhalten">Pause motion</span></button></div>
 <footer><div class="wrap">
 <p>[COMPANY NAME], <span data-de="München">Munich</span></p>
 <a href="impressum.html" data-page="impressum.html" data-de="Impressum">Legal notice</a>
 <a href="datenschutz.html" data-page="datenschutz.html" data-de="Datenschutz">Privacy</a>
 </div></footer>
 <script src="site.js"></script>
+<script type="module" src="scene.js"></script><script type="module" src="dots.js"></script>
 </body>
 </html>

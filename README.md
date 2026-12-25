@@ -1,13 +1,18 @@
 # AI consulting website
 
-One page demo in English and German. Plain HTML, CSS and JavaScript. Open `index.html` in a browser.
+Demo website in English and German. Plain HTML, CSS and JavaScript, no build step.
+The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pages works as it is.
 
-* `index.html`: main page
+* `index.html`, `about.html`, `services.html`, `packages.html`, `news.html`, `contact.html`
 * `impressum.html` and `datenschutz.html`: legal drafts, not checked by a professional
-* `site.js`: put the real booking link in `BOOKING_LINK` on the first lines
+* `site.js`: language, menu and all small demos. Put the real booking link in `BOOKING_LINK` on the first lines
+* `scene.js`: the 3D rope at the top of each page
+* `dots.js`: the dots on the home page that rebuild themselves while scrolling
+* `lib/` and `fonts/`: three.js (MIT) and Instrument Sans (OFL), stored here so nothing loads from other servers
 * `social.png`: preview image for shared links
 
 English text sits in the HTML. The German text sits next to it in `data-de`. Change both.
-Add `#de` to the address to open the German version.
+Add `#de` to any address to open the German version.
 Every missing fact is in `[SQUARE BRACKETS]`.
 Each page has a `noindex` tag, so search engines should leave the demo out. Remove it at launch.
+Without 3D, or when a visitor asks for less motion, simpler versions appear.
