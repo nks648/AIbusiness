@@ -46,6 +46,7 @@ function start(hero, trip) {
 
   const speed = pace(() => { W = 1; dirty = true; });
   let dirty = true, W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, thick = 20, stops = null;
+  let faded = "";
   function measure() {
     const h = hero.getBoundingClientRect(), a = area.getBoundingClientRect();
     if (Math.abs(W - h.width) > .5 || Math.abs(H - h.height) > .5) {
@@ -53,13 +54,15 @@ function start(hero, trip) {
       renderer.setPixelRatio(speed.ratio(W < 700 ? 1.6 : 2));
       renderer.setSize(W, H, false);
       camera.right = W; camera.bottom = -H; camera.updateProjectionMatrix();
-      floor.scale.set(W * 1.4, H * 1.4, 1); floor.position.set(W / 2, -H / 2, -190);
+      floor.scale.set(W * 1.4, H * 1.4, 1); floor.position.set(W / 2, -H / 2, trip ? -105 : -190);
       sun.position.set(W / 2 - 350, -H / 2 + 700, 900); sun.target.position.set(W / 2, -H / 2, 0);
       const reach = Math.max(W, H) * .75;
       Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 3000 });
       sun.shadow.camera.updateProjectionMatrix();
     }
     box = { x: 0, y: a.top - h.top, w: W, h: a.height };
+    // The picture fades out below its own area, so no shadow runs behind the text.
+    if (!trip) { const end = Math.round(box.y + box.h), fade = `linear-gradient(#000 ${end - 24}px,transparent ${end + 26}px)`; if (fade !== faded) { faded = fade; canvas.style.maskImage = canvas.style.webkitMaskImage = fade; } }
     thick = Math.max(9, Math.min(trip ? 24 : 27, W * (trip && W < 700 ? .026 : .019)));
     const dots = [...hero.querySelectorAll(".panel:not([hidden]) .path i")].map(d => {
       const r = d.getBoundingClientRect(); return [r.left - h.left + r.width / 2, r.top - h.top + r.height / 2];
@@ -68,16 +71,16 @@ function start(hero, trip) {
     if (trip) courses();
   }
 
-  // Teal and ink, with one short orange piece.
+  // Blue and ink, with one short accent piece.
   function colours() {
-    const ink = new THREE.Color(COLOUR.ink), teal = new THREE.Color(COLOUR.teal), orange = new THREE.Color(COLOUR.orange), mix = new THREE.Color();
+    const ink = new THREE.Color(COLOUR.ink), main = new THREE.Color(COLOUR.main), accent = new THREE.Color(COLOUR.accent), mix = new THREE.Color();
     for (let r = 0; r < RINGS; r++) {
       const v = r / (RINGS - 1);
-      mix.copy(ink).lerp(teal, .5 + .5 * Math.sin(v * 15)).lerp(orange, smooth((.05 - Math.abs(v - .56)) * 90));
+      mix.copy(ink).lerp(main, .5 + .5 * Math.sin(v * 15)).lerp(accent, smooth((.05 - Math.abs(v - .56)) * 90));
       for (let s = 0; s < SIDES; s++) mix.toArray(paint, (r * SIDES + s) * 3);
     }
     tube.attributes.color.needsUpdate = true;
-    beads.forEach((b, i) => b.material.color.copy(i === 2 ? orange : ink));
+    beads.forEach((b, i) => b.material.color.copy(i === 2 ? accent : ink));
     dirty = true;
   }
 
@@ -107,10 +110,10 @@ function start(hero, trip) {
     const button = hero.querySelector(".btn"), b = button.getBoundingClientRect(), h = hero.getBoundingClientRect(), wide = W >= 1000;
     const by = b.top - h.top + b.height / 2, key = [W, H, b.left, Math.round(button.offsetHeight + button.offsetTop), document.documentElement.lang].join();
     if (key === drawnFor && Math.abs(route.by - by) < 1) return; drawnFor = key;
-    const cx = W * (wide ? .66 : .5), cy = H * (wide ? .46 : .31), s = wide ? Math.min(W * .25, H * .34) : Math.min(W * .4, H * .2); middle = [cx, cy, s];
+    const cx = W * (wide ? .66 : .5), cy = H * (wide ? .4 : .32), s = wide ? Math.min(W * .25, H * .34) : Math.min(W * .4, H * .2); middle = [cx, cy, s];
     const draw = (list, bend = .17) => trace(list.map(([x, y, z = 0]) => [x === "in" ? -80 : x === "out" ? W + 80 : cx + x * s, cy + y * s, z * s]), bend * s);
     const round = [], loops = [];
-    for (let i = 0; i <= 700; i++) { const u = i / 700, v = 2 * u - 1, l = (1 - v ** 4) ** 3; round.push([W * (.5 + .56 * v ** 3) + (cx - W / 2) * l + (.6 * Math.sin(u * 47 + 1) + .4 * Math.sin(u * 19 + 2)) * s * 1.25 * l, cy + (.6 * Math.cos(u * 47 + .2) + .4 * Math.sin(u * 29 + .6)) * s * .95 * l, (.7 * Math.sin(u * 38) + .3 * Math.cos(u * 23 + 1)) * s * .7 * l]); }
+    for (let i = 0; i <= 700; i++) { const u = i / 700, v = 2 * u - 1, l = (1 - v ** 4) ** 3; round.push([W * (.5 + .56 * v ** 3) + (cx - W / 2) * l + (.6 * Math.sin(u * 47 + 1) + .4 * Math.sin(u * 19 + 2)) * s * 1.25 * l, cy + (.6 * Math.cos(u * 47 + .2) + .4 * Math.sin(u * 29 + .6)) * s * .8 * l, (.7 * Math.sin(u * 38) + .3 * Math.cos(u * 23 + 1)) * s * .7 * l]); }
     // An endless loop: one and a quarter turns through a lying eight.
     for (let i = 0; i <= 150; i++) { const k = i / 150, a = -Math.PI * .75 + k * TAU * 1.25, q = 1 + Math.sin(a) ** 2; loops.push([1.05 * Math.cos(a) / q, -1.25 * Math.sin(a) * Math.cos(a) / q, (k - .5) * .7]); }
     route = [
@@ -130,7 +133,7 @@ function start(hero, trip) {
     let x = a[n] + (c[n] - a[n]) * e1, y = a[n + 1] + (c[n + 1] - a[n + 1]) * e1, z = a[n + 2] * (1 - e1);
     x += (b[n] - x) * e2; y += (b[n + 1] - y) * e2; z += (b[n + 2] - z) * e2;
     const dx = x - middle[0], near = Math.exp(-((dx / (middle[2] * 1.7)) ** 4)) * smooth(route.length - 1 - way), yaw = (Math.sin(clock * .55) * .22 + (tilt - .15) * .3 + (turnTo - .4) * .5) * near;
-    out.set(x - dx * (1 - Math.cos(yaw)) + z * Math.sin(yaw), y + Math.sin(clock * 1.1 + u * 9) * 5 * near, Math.max(-165, z * Math.cos(yaw) - dx * Math.sin(yaw) * .8));
+    out.set(x - dx * (1 - Math.cos(yaw)) + z * Math.sin(yaw), y + Math.sin(clock * 1.1 + u * 9) * 5 * near, Math.max(-80, z * Math.cos(yaw) - dx * Math.sin(yaw) * .8));
   }
 
   function point(u, out) {
@@ -155,7 +158,7 @@ function start(hero, trip) {
     } else {
       bx = W2 * (.5 + .56 * v ** 3);
       if (W2 >= 1000) bx += W2 * .19 * loose;
-      const wide = Math.min(W2 * (W2 >= 1000 ? .3 : .37), 560), tall = Math.min(box.h * (W2 >= 1000 ? .5 : .42), 330);
+      const wide = Math.min(W2 * (W2 >= 1000 ? .3 : .37), 560), tall = Math.min(box.h * (W2 >= 1000 ? .4 : .4), 330);
       x = (.6 * Math.sin(u * 47 + 1) + .4 * Math.sin(u * 19 + 2)) * wide;
       y = (.6 * Math.cos(u * 47 + .2) + .4 * Math.sin(u * 29 + .6)) * tall;
       z = (.7 * Math.sin(u * 38) + .3 * Math.cos(u * 23 + 1)) * Math.min(wide, 300);
@@ -213,6 +216,7 @@ function start(hero, trip) {
     });
   }
 
+  let held = null, spin = 0, trail = [];
   let shown = true, last = performance.now(), seen;
   function tick(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -222,7 +226,8 @@ function start(hero, trip) {
     if (moving) speed.frame(dt * 1000);
     if (trip && shown) { const want = hold(step(), .2); way = moving ? way + (want - way) * Math.min(1, dt * 9) : want; if (Math.abs(way - want) < .001) way = want; hero.closest(".show").dataset.drawn = way; }
     if (!trip && moving && straight < 1) turnTo += dt * .16;
-    turn += (turnTo - turn) * .08; tilt += (tiltTo - tilt) * .08;
+    if (!held) { turnTo += spin * dt; spin *= Math.exp(-dt * 1.5); if (trip) turnTo += (.4 - turnTo) * Math.min(1, dt * 1.8); }
+    turn += (turnTo - turn) * (held || Math.abs(spin) > .2 ? .4 : .08); tilt += (tiltTo - tilt) * .08;
     touch += (touchTo - touch) * .09; hand[0] += (handTo[0] - hand[0]) * .22; hand[1] += (handTo[1] - hand[1]) * .22;
     pluck *= Math.exp(-dt * 2.4); if (pluck < .2) pluck = 0;
     if (shown && (dirty || (moving && (straight < 1 || pluck)))) {
@@ -241,14 +246,15 @@ function start(hero, trip) {
 
   hero.addEventListener("pointerleave", () => { touchTo = 0; });
   // Touch to push, move to tilt, drag to spin, brush the straight rope to pluck it.
-  let held = null;
-  hero.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) held = [e.clientX, turnTo]; });
-  addEventListener("pointerup", () => { held = null; }); addEventListener("pointercancel", () => { held = null; });
+  hero.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) { held = [e.clientX, turnTo]; spin = 0; trail = [[e.timeStamp, e.clientX]]; } });
+  addEventListener("pointerup", e => { // A flick keeps turning and slows down, like a real object.
+    if (held && trail.length > 1 && !resting()) spin = Math.max(-14, Math.min(14, (e.clientX - trail[0][1]) / Math.max(8, e.timeStamp - trail[0][0]) * 8)); held = null;
+  }); addEventListener("pointercancel", () => { held = null; });
   hero.addEventListener("pointermove", e => {
     if (resting()) return;
     const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     handTo[0] = x; handTo[1] = y; touchTo = 1;
-    if (held) turnTo = held[1] + (e.clientX - held[0]) * .008;
+    if (held) { turnTo = held[1] + (e.clientX - held[0]) * .008; trail.push([e.timeStamp, e.clientX]); trail = trail.filter(t => e.timeStamp - t[0] < 90); }
     tiltTo = .15 + (y / H - .5) * .7;
     if (straight === 1 && stops) {
       const row = Math.abs(stops[0][1] - stops[stops.length - 1][1]) < 3;

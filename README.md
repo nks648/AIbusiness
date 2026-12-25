@@ -9,7 +9,9 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `scene.js`: the 3D rope at the top of each page, and its journey on the home page
 * `blocks.js`: the 3D blocks on Services and Packages
 * `note.js`: sorts a typed note into a draft offer. Fixed rules and example prices sit on the first lines
-* `portrait.js`: the dot portrait on About. Add `data-photo="photo.jpg"` to the `photo` frame to use a real picture
+* `portrait.js`: the dot pictures on About and News. Add `data-photo="photo.jpg"` to the `photo` frame to use a real picture
+* `hours.js`: the lost time calculator on Home. Weeks and hours a day sit on the first lines
+* `drawer.js` and `spring.js`: the booking panel and the spring that moves it
 * `studio.js`: light, colours, scroll steps and speed check shared by the 3D parts
 * `dots.js`: the dots on the home page that rebuild themselves while scrolling
 * `lib/` and `fonts/`: three.js (MIT) and Instrument Sans (OFL), stored here so nothing loads from other servers
@@ -17,6 +19,8 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 
 English text sits in the HTML. The German text sits next to it in `data-de`. Change both.
 Add `#de` to any address to open the German version.
+Buttons, choices and motion follow the public `apple-design` skill by Emil Kowalski (github.com/emilkowalski/skills).
+Colours sit at the top of `style.css` (`--main`, `--accent`) and in `studio.js` (`COLOUR`). `dots.js`, `hours.js` and `portrait.js` repeat them.
 Every missing fact is in `[SQUARE BRACKETS]`.
 Each page has a `noindex` tag, so search engines should leave the demo out. Remove it at launch.
 Without 3D, or when a visitor asks for less motion, simpler versions appear.

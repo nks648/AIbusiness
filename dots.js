@@ -59,7 +59,7 @@ function start() {
     }
     geo.setAttribute("s" + n, new THREE.BufferAttribute(at, 4));
   });
-  const u = { t: { value: 0 }, clock: { value: 0 }, size: { value: 2 }, far: { value: 1 }, deep: { value: 1 }, hand: { value: new THREE.Vector3(0, 0, 0) }, cool: { value: new THREE.Color(0x0b1f24).convertLinearToSRGB() }, warm: { value: new THREE.Color(0xd9480f).convertLinearToSRGB() } };
+  const u = { t: { value: 0 }, clock: { value: 0 }, size: { value: 2 }, far: { value: 1 }, deep: { value: 1 }, hand: { value: new THREE.Vector3(0, 0, 0) }, cool: { value: new THREE.Color(0x0c1430).convertLinearToSRGB() }, warm: { value: new THREE.Color(0xe0245e).convertLinearToSRGB() } };
   const list = [...panels.keys()];
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, depthWrite: false,
@@ -76,7 +76,7 @@ function start() {
         hot=p.w; tint=position.x;
         vec4 v=modelViewMatrix*vec4(p.xyz,1.); fade=clamp(.62+(v.z+far)/deep,.16,1.); gl_Position=projectionMatrix*v; gl_PointSize=size*(1.+.5*position.y)*(1.+hot*.35);
       }`,
-    fragmentShader: `uniform vec3 cool,warm; varying float hot,fade,tint; void main(){ if(length(gl_PointCoord-.5)>.5) discard; gl_FragColor=vec4(mix(mix(cool,vec3(.043,.447,.522),step(.55,tint)),warm,hot),fade); }`
+    fragmentShader: `uniform vec3 cool,warm; varying float hot,fade,tint; void main(){ if(length(gl_PointCoord-.5)>.5) discard; gl_FragColor=vec4(mix(mix(cool,vec3(.043,.31,.878),step(.55,tint)),warm,hot),fade); }`
   });
   const cloud = new THREE.Points(geo, mat); cloud.frustumCulled = false;
   const scene = new THREE.Scene(); scene.add(cloud);
@@ -87,8 +87,8 @@ function start() {
     const wide = W >= 1000, far = H / 2 / Math.tan(14 * Math.PI / 180);
     renderer.setPixelRatio(speed.ratio(2)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.position.z = far; camera.updateProjectionMatrix();
-    scale = (wide ? Math.min(H * .8, W * .5) : Math.min(W * .84, H * .5)) / 400;
-    cx = wide ? W * .2 : 0; cy = wide ? 0 : H * .17;
+    scale = (wide ? Math.min(H * .78, W * .47) : Math.min(W * .84, H * .5)) / 400;
+    cx = wide ? W * .215 : 0; cy = wide ? 0 : H * .17;
     cloud.scale.setScalar(scale); cloud.position.set(cx, cy, 0);
     u.far.value = far; u.deep.value = 520 * scale;
     u.size.value = Math.max(1.25, 1.15 * scale) * renderer.getPixelRatio();

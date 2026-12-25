@@ -4,7 +4,7 @@ import * as THREE from "./lib/three.module.min.js";
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const resting = () => calm.matches || document.documentElement.classList.contains("still");
 export const smooth = v => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
-export const COLOUR = { ink: 0x0b1f24, teal: 0x0b7285, orange: 0xd9480f };
+export const COLOUR = { ink: 0x0c1430, main: 0x0b4fe0, accent: 0xe0245e };
 export const gloss = { roughness: .26, metalness: .25, clearcoat: 1, clearcoatRoughness: .06 };
 
 export function makeRenderer(antialias = true) {
@@ -44,10 +44,18 @@ export function pace(resize) {
 export function steps(section) {
   const panels = [...section.querySelectorAll(".room li")], last = panels.length - 1;
   section.classList.add("live"); section.style.setProperty("--n", panels.length);
+  // One dot for each step, like the page dots on a phone. A tap jumps to that step.
+  const row = document.createElement("div"); row.className = "steps"; panels[0].closest(".room").append(row);
+  const dots = panels.map((panel, i) => {
+    const dot = document.createElement("button"), title = panel.querySelector("h3");
+    title.id ||= `${section.id || "step"}-${i}`; dot.type = "button"; dot.setAttribute("aria-labelledby", title.id);
+    dot.addEventListener("click", () => scrollTo({ top: section.getBoundingClientRect().top + scrollY + (section.offsetHeight - innerHeight) * i / last, behavior: resting() ? "instant" : "smooth" }));
+    row.append(dot); return dot;
+  });
   let now = -1;
   return () => {
     const box = section.getBoundingClientRect(), way = Math.max(0, Math.min(1, -box.top / (box.height - innerHeight))) * last, at = Math.round(way);
-    if (at !== now) { now = at; panels.forEach((p, i) => p.classList.toggle("on", i === at)); section.style.setProperty("--at", at); }
+    if (at !== now) { now = at; panels.forEach((p, i) => p.classList.toggle("on", i === at)); dots.forEach((d, i) => i === at ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")); }
     return way;
   };
 }

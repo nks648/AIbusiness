@@ -1,6 +1,6 @@
-// A portrait made of dots. Add data-photo="photo.jpg" to the frame to use a real picture.
-{
-  const frame = document.querySelector(".photo"), canvas = document.createElement("canvas"), pen = canvas.getContext("2d");
+// Pictures made of dots. Add data-photo="photo.jpg" to a frame to use a real picture.
+for (const frame of document.querySelectorAll("[data-art]")) {
+  const kind = frame.dataset.art, canvas = document.createElement("canvas"), pen = canvas.getContext("2d");
   const resting = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("still");
   canvas.setAttribute("aria-hidden", "true"); frame.prepend(canvas);
   let dots = [], W = 0, H = 0, picture = null, seen = true, grown = 0, last = 0;
@@ -8,6 +8,14 @@
 
   // Without a photo, a simple figure stands in.
   const figure = (c, w, h) => {
+    if (kind !== "person") {
+      const g = c.createLinearGradient(0, h * .1, w * .3, h); g.addColorStop(0, "rgb(170,0,0)"); g.addColorStop(1, "rgb(0,0,0)");
+      const s = h * .82; c.translate(w / 2, h / 2); c.fillStyle = c.strokeStyle = g; c.lineWidth = s * .13; c.lineJoin = "round"; c.lineCap = "round"; c.beginPath();
+      if (kind === "questions") { c.font = `700 ${s * 1.12}px "Instrument Sans",sans-serif`; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillText("?", 0, s * .41); }
+      else if (kind === "wrong") { const d = s * .3; c.lineWidth = s * .2; c.moveTo(-d, -d); c.lineTo(d, d); c.moveTo(d, -d); c.lineTo(-d, d); c.stroke(); }
+      else { const x = s * .42; c.moveTo(-x, -s * .04); c.lineTo(0, -s * .42); c.lineTo(x, -s * .04); c.moveTo(-x * .78, 0); c.lineTo(-x * .78, s * .4); c.lineTo(x * .78, s * .4); c.lineTo(x * .78, 0); c.stroke(); c.fillRect(-s * .13, s * .02, s * .26, s * .2); }
+      return c.setTransform(1, 0, 0, 1, 0, 0);
+    }
     const ball = (x, y, rx, ry, dark) => {
       c.save(); c.translate(x * w, y * h); c.scale(rx * w, ry * h);
       const g = c.createRadialGradient(-.35, -.4, .05, 0, 0, 1);
@@ -19,7 +27,7 @@
   const build = () => {
     const ratio = Math.min(devicePixelRatio, 2); W = frame.clientWidth; H = frame.clientHeight;
     canvas.width = W * ratio; canvas.height = H * ratio; pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const gap = Math.max(6, W / 74), cols = Math.floor(W / gap), rows = Math.floor(H / gap), small = document.createElement("canvas");
+    const gap = kind === "person" ? Math.max(6, W / 74) : Math.max(5, W / 58), cols = Math.floor(W / gap), rows = Math.floor(H / gap), small = document.createElement("canvas");
     small.width = cols; small.height = rows; const c = small.getContext("2d");
     c.fillStyle = "#fff"; c.fillRect(0, 0, cols, rows);
     if (picture) { const s = Math.max(cols / picture.width, rows / picture.height); c.drawImage(picture, (cols - picture.width * s) / 2, (rows - picture.height * s) / 2, picture.width * s, picture.height * s); }
@@ -35,7 +43,7 @@
     requestAnimationFrame(draw); const dt = Math.min(100, ms - last); last = ms; if (!seen) return;
     grown = resting() ? 2 : Math.min(2, grown + dt / 1000); pen.clearRect(0, 0, W, H);
     for (const hot of [0, 1]) {
-      pen.fillStyle = hot ? "#C2410C" : "#0B7285"; pen.beginPath();
+      pen.fillStyle = hot ? "#D11F5A" : "#0B4FE0"; pen.beginPath();
       for (const d of dots) {
         const ax = d.x - mouse.x, ay = d.y - mouse.y, far = Math.hypot(ax, ay) + .01, push = resting() ? 0 : Math.exp(-far * far / 5000);
         if (!hot) { d.dx += (ax / far * push * 34 - d.dx) * .14; d.dy += (ay / far * push * 34 - d.dy) * .14; }
@@ -51,5 +59,5 @@
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(frame);
   new ResizeObserver(build).observe(frame);
   if (frame.dataset.photo) { const i = new Image(); i.onload = () => { picture = i; build(); }; i.src = frame.dataset.photo; }
-  requestAnimationFrame(draw);
+  document.fonts.load('700 20px "Instrument Sans"').then(build); requestAnimationFrame(draw);
 }

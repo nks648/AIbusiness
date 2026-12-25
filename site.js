@@ -66,7 +66,7 @@
     h.style.fontSize = "100px"; h.classList.add("measure"); h.classList.toggle("line", wide);
     const longest = Math.max(...$$(wide ? "[data-stretch]" : ".word", h).map(e => e.getBoundingClientRect().width));
     h.classList.remove("measure");
-    h.style.fontSize = Math.min(98 * h.clientWidth / longest, innerWidth * (wide ? .17 : .2), innerHeight * .33 / h.children.length) + "px";
+    h.style.fontSize = Math.min(98 * h.clientWidth / longest, innerWidth * (wide ? .17 : .2), innerHeight * (h.children.length > 1 ? .27 : .3) / h.children.length) + "px";
   };
   later.push(fit); addEventListener("resize", fit); document.fonts.ready.then(fit);
   const mouse = { x: -999, y: -999, near: 0, on: false };
@@ -121,6 +121,22 @@
   });
 
   /* Menu on small screens */
+  /* Choices share one control. A marker slides to the chosen button and can change direction at any time. */
+  $$(".picks").forEach(group => {
+    const marker = document.createElement("i"); marker.className = "marker"; marker.setAttribute("aria-hidden", "true"); group.prepend(marker);
+    const place = () => {
+      const on = $("[aria-pressed=true]", group), fresh = !group.classList.contains("set");
+      if (!on || !on.offsetWidth) return group.classList.remove("set");
+      if (fresh) marker.style.transition = "none";
+      Object.assign(marker.style, { width: on.offsetWidth + "px", height: on.offsetHeight + "px", transform: `translate(${on.offsetLeft}px,${on.offsetTop}px)` });
+      if (fresh) { marker.offsetWidth; marker.style.transition = ""; }
+      group.classList.add("set");
+    };
+    new MutationObserver(place).observe(group, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    new ResizeObserver(place).observe(group); later.push(place); document.fonts.ready.then(place);
+  });
+  document.addEventListener("touchstart", () => {}, { passive: true }); // Lets iPhones show the pressed state at once.
+
   const menu = $("#menu");
   const openMenu = on => { root.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
   menu.addEventListener("click", () => openMenu(!root.classList.contains("open")));
@@ -277,11 +293,11 @@
   /* Contact: build a short message to copy. */
   const letter = $("#letter");
   if (letter) {
-    const out = $("#letter-text"), copy = $("#copy"), done = $("#copied");
+    const box = $("#drawer"), out = $("#letter-text"), copy = $("#copy"), done = $("#copied");
     const write = () => {
       const [who, size, what] = $$("select", letter).map(s => s.selectedOptions[0].textContent);
-      out.textContent = say(`Hello, we are ${who} with ${size} people. Our biggest problem: ${what}. Can AI help us?`,
-        `Guten Tag, wir sind ${who} mit ${size} Mitarbeitenden. Unser größtes Problem: ${what}. Kann KI uns helfen?`);
+      out.textContent = say(`Hello, we are ${who} with ${size} people. Our biggest problem: ${what}.${box?.dataset.days ? ` We lose about ${box.dataset.days} working days a year.` : ""} Can AI help us?`,
+        `Guten Tag, wir sind ${who} mit ${size} Mitarbeitenden. Unser größtes Problem: ${what}.${box?.dataset.days ? ` Wir verlieren etwa ${box.dataset.days} Arbeitstage im Jahr.` : ""} Kann KI uns helfen?`);
       done.textContent = "";
     };
     letter.addEventListener("change", write);
@@ -289,7 +305,7 @@
       try { await navigator.clipboard.writeText(out.textContent); done.textContent = say("Copied. Paste it into your booking or email.", "Kopiert. Fügen Sie den Text in Ihre Buchung oder Mail ein."); }
       catch { getSelection().selectAllChildren(out); done.textContent = say("Please copy the marked text.", "Bitte kopieren Sie den markierten Text."); }
     });
-    later.push(write);
+    later.push(write); addEventListener("letter", write);
   }
 
   setLang(parts.includes("de") ? "de" : "en");

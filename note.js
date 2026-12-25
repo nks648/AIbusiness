@@ -114,11 +114,11 @@
 
   let flying = [];
   function land() { flying.forEach(a => { a.cancel(); a.effect && a.effect.target && a.effect.target.classList.contains("fly") && a.effect.target.remove(); }); flying = []; }
-  function fly() {
+  function fly(auto) {
     land(); sorted = true; paint();
     said.textContent = say("The draft is ready.", "Der Entwurf ist fertig.");
     const top = sheet.getBoundingClientRect().top;
-    if (top > innerHeight * .75) sheet.scrollIntoView({ block: "center", behavior: "instant" });
+    if (auto !== true && top > innerHeight * .75) sheet.scrollIntoView({ block: "center", behavior: "instant" });
     if (calm()) return;
     [...mirror.querySelectorAll("mark")].forEach((m, i) => {
       const goal = sheet.querySelector(`[data-goal="${m.dataset.goal}"]`); if (!goal) return;
@@ -146,4 +146,7 @@
   addEventListener("said", () => { said.textContent = ""; own ? (land(), paint()) : load(sample); });
   addEventListener("resize", () => { land(); paint(); }); document.fonts.ready.then(paint);
   load(0);
+  // The first example sorts itself when it comes into view.
+  const first = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; first.disconnect(); if (!sorted && !own) fly(true); }, { threshold: .6 });
+  first.observe(sheet);
 }

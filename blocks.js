@@ -43,15 +43,15 @@ function start() {
     W = room.clientWidth || 1; H = room.clientHeight || 1; const wide = W >= 1000;
     renderer.setPixelRatio(speed.ratio(2)); renderer.setSize(W, H, false);
     // The picture sits on the right on wide screens and on top on phones.
-    unit = !scrolls ? Math.min(W / 3.7, H / 2.75) : wide ? Math.min(W * .19, H * .29) : Math.min(W * .3, H * .185);
-    const cx = !scrolls ? .5 : wide ? .69 : .5, cy = !scrolls ? .5 : wide ? .5 : .33;
+    unit = !scrolls ? Math.min(W / 3.7, H / 2.75) : wide ? Math.min(W * .172, H * .29) : Math.min(W * .3, H * .185);
+    const cx = !scrolls ? .5 : wide ? .71 : .5, cy = !scrolls ? .5 : wide ? .5 : .33;
     camera.left = -W * cx / unit; camera.right = W * (1 - cx) / unit; camera.top = H * cy / unit; camera.bottom = -H * (1 - cy) / unit;
     camera.updateProjectionMatrix();
   };
   const speed = pace(() => size()); size(); new ResizeObserver(size).observe(room);
 
-  const ink = new THREE.Color(COLOUR.ink), teal = new THREE.Color(COLOUR.teal), orange = new THREE.Color(COLOUR.orange);
-  const shade = [...Array(N).keys()].map(i => ink.clone().lerp(teal, dice(i + 90))), lift = new Float32Array(N), heat = new Float32Array(N).fill(-1);
+  const ink = new THREE.Color(COLOUR.ink), main = new THREE.Color(COLOUR.main), accent = new THREE.Color(COLOUR.accent);
+  const shade = [...Array(N).keys()].map(i => ink.clone().lerp(main, dice(i + 90))), lift = new Float32Array(N), heat = new Float32Array(N).fill(-1);
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), K = new THREE.Vector3(), UP = new THREE.Vector3(0, 0, 1), mix = new THREE.Color();
   const hand = { x: -9e3, y: -9e3, tx: 0, ty: 0, sx: 0, sy: 0 };
   room.addEventListener("pointermove", e => { const r = room.getBoundingClientRect(); hand.x = e.clientX - r.left; hand.y = e.clientY - r.top; hand.tx = hand.x / W - .5; hand.ty = hand.y / H - .5; });
@@ -78,7 +78,7 @@ function start() {
       lift[i] += ((still ? 0 : Math.exp(-d * d / 9000)) - lift[i]) * Math.min(1, dt * .008); P.y += lift[i] * .34;
       Q.setFromAxisAngle(UP, v[6] + fly * 2.4 * (dice(i + 3) - .5)); M.compose(P, Q, K.set(v[3], v[4], v[5])); mesh.setMatrixAt(i, M);
       const hot = p[7] + (q[7] - p[7]) * e, now = heat[i] < 0 || still ? +hot : heat[i] + (hot - heat[i]) * Math.min(1, dt * .009);
-      if (Math.abs(now - heat[i]) > .002) { heat[i] = now; mesh.setColorAt(i, mix.copy(shade[i]).lerp(orange, now)); mesh.instanceColor.needsUpdate = true; }
+      if (Math.abs(now - heat[i]) > .002) { heat[i] = now; mesh.setColorAt(i, mix.copy(shade[i]).lerp(accent, now)); mesh.instanceColor.needsUpdate = true; }
     }
     mesh.instanceMatrix.needsUpdate = true; renderer.render(scene, camera); home.dataset.drawn = t;
   });
