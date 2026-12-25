@@ -6,7 +6,11 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `index.html`, `about.html`, `services.html`, `packages.html`, `news.html`, `contact.html`
 * `impressum.html` and `datenschutz.html`: legal drafts, not checked by a professional
 * `site.js`: language, menu and all small demos. Put the real booking link in `BOOKING_LINK` on the first lines
-* `scene.js`: the 3D rope at the top of each page
+* `scene.js`: the 3D rope at the top of each page, and its journey on the home page
+* `blocks.js`: the 3D blocks on Services and Packages
+* `note.js`: sorts a typed note into a draft offer. Fixed rules and example prices sit on the first lines
+* `portrait.js`: the dot portrait on About. Add `data-photo="photo.jpg"` to the `photo` frame to use a real picture
+* `studio.js`: light, colours, scroll steps and speed check shared by the 3D parts
 * `dots.js`: the dots on the home page that rebuild themselves while scrolling
 * `lib/` and `fonts/`: three.js (MIT) and Instrument Sans (OFL), stored here so nothing loads from other servers
 * `social.png`: preview image for shared links

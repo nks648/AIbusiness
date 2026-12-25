@@ -40,7 +40,7 @@
     later.forEach(f => f());
     dispatchEvent(new Event("said"));
   };
-  langBtn.addEventListener("click", () => { stopMotion(); setLang(root.lang === "de" ? "en" : "de"); links(true); });
+  langBtn.addEventListener("click", () => { setLang(root.lang === "de" ? "en" : "de"); links(true); });
 
   /* Headline letters stretch near the pointer. */
   let letters = [];
@@ -201,41 +201,6 @@
     later.push(tell);
   }
 
-  /* Example: the note moves into the offer. */
-  const stage = $(".stage"), demoBtn = $("#demo"), said = $("#said");
-  let running = [];
-  function stopMotion() { running.forEach(a => a.cancel()); running = []; }
-  if (stage) {
-    const label = () => {
-      const offer = stage.dataset.view === "offer";
-      demoBtn.textContent = offer ? say("Back to the note", "Zurück zur Notiz") : say("Create the offer", "Angebot erstellen");
-      said.textContent = "";
-    };
-    const play = (el, frames, options) => running.push(el.animate(frames, { fill: "backwards", easing: "cubic-bezier(.3,.1,.2,1)", ...options }));
-    later.push(label);
-    demoBtn.addEventListener("click", () => {
-      stopMotion();
-      const toOffer = stage.dataset.view === "note";
-      stage.dataset.view = toOffer ? "offer" : "note"; label();
-      if (toOffer) said.textContent = say("The offer is ready. Please check: no date yet.", "Das Angebot ist fertig. Bitte prüfen: Termin fehlt.");
-      if (resting()) return;
-      if (!toOffer) return play($(".note"), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-      $$(".note span").forEach((part, i) => {
-        const goal = $(`.offer [data-k="${part.dataset.k}"]`), a = part.getBoundingClientRect(), b = goal.getBoundingClientRect();
-        const size = parseFloat(getComputedStyle(goal).fontSize) / parseFloat(getComputedStyle(part).fontSize);
-        const dx = b.left - a.left, dy = b.top - a.top, end = `translate(${dx}px,${dy}px) scale(${size})`;
-        const time = { duration: 1100, delay: i * 100 };
-        play(part, [
-          { visibility: "visible", transform: "none", opacity: 1 },
-          { visibility: "visible", transform: `translate(${dx * .5}px,${dy * .5 - 70}px) scale(${(1 + size) / 2}) rotate(${i % 2 ? 9 : -9}deg)`, opacity: 1, offset: .42 },
-          { visibility: "visible", transform: end, opacity: 1, offset: .82 },
-          { visibility: "visible", transform: end, opacity: 0 }], time);
-        play(goal, [{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], time);
-      });
-      $$(".offer .late").forEach((el, i) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 1200 + i * 70 }));
-    });
-  }
-
   /* Buttons that show one text out of several: data-shows="group:name" */
   const choice = $$("[data-shows]");
   choice.forEach(b => {
@@ -287,6 +252,10 @@
   }
 
   /* Which package fits? */
+  // The blocks above the packages follow the quiz, the mouse and the keyboard.
+  const slab = $(".slab"), kinds = $$(".packs>li");
+  const choose = id => slab.dispatchEvent(new CustomEvent("choose", { detail: kinds.findIndex(li => li.id === id) }));
+  kinds.forEach(li => ["pointerenter", "click"].forEach(type => li.addEventListener(type, () => choose(li.id))));
   const quiz = $("#quiz");
   if (quiz) {
     const second = $("#quiz-2"), out = $("#fit"); let fit = "";
@@ -294,6 +263,7 @@
     const tell = () => {
       out.textContent = fit ? say(`Start with ${names[fit][0]}.`, `Beginnen Sie mit ${names[fit][1]}.`) : "";
       $$(".packs>li").forEach(li => li.classList.toggle("fits", li.id === fit));
+      if (fit) choose(fit);
     };
     $$("button", quiz).forEach(b => b.addEventListener("click", () => {
       press($$("button", b.parentElement), b);

@@ -1,16 +1,16 @@
 // Thousands of dots form one object per service. Scrolling turns one object into the next.
 import * as THREE from "./lib/three.module.min.js";
+import { makeRenderer, pace, steps, hold, resting, smooth } from "./studio.js";
 
-const show = document.querySelector(".show");
+const show = document.querySelector("[data-dots]");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 if (show && !calm.matches) try { start(); } catch (e) { console.info("3D is not available, using the plain list."); }
 
 function start() {
   const room = show.querySelector(".room"), panels = [...show.querySelectorAll(".room li")], N = panels.length;
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+  const renderer = makeRenderer(false), step = steps(show), speed = pace(() => size());
   const canvas = renderer.domElement;
-  canvas.setAttribute("aria-hidden", "true");
-  room.prepend(canvas); show.classList.add("live"); show.style.setProperty("--n", N);
+  room.prepend(canvas);
 
   /* Each object is a list of parts: [share of the dots, function that returns one point, accent]. */
   const R = Math.random, span = v => (R() - .5) * v, pick = list => list[Math.floor(R() * list.length)];
@@ -85,7 +85,7 @@ function start() {
   const size = () => {
     W = room.clientWidth; H = room.clientHeight;
     const wide = W >= 1000, far = H / 2 / Math.tan(14 * Math.PI / 180);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(speed.ratio(2)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.position.z = far; camera.updateProjectionMatrix();
     scale = (wide ? Math.min(H * .8, W * .5) : Math.min(W * .84, H * .5)) / 400;
     cx = wide ? W * .2 : 0; cy = wide ? 0 : H * .17;
@@ -94,7 +94,7 @@ function start() {
     u.size.value = Math.max(1.25, 1.15 * scale) * renderer.getPixelRatio();
   };
   size(); new ResizeObserver(size).observe(room);
-  let mx = 0, my = 0, near = 0, tx = 0, ty = 0, seen = true, now = -1, last = 0;
+  let mx = 0, my = 0, near = 0, tx = 0, ty = 0, seen = true, last = 0;
   room.addEventListener("pointermove", e => {
     const r = room.getBoundingClientRect(); near = 1;
     mx = (e.clientX - r.left - W / 2 - cx) / scale; my = (H / 2 - (e.clientY - r.top) - cy) / scale;
@@ -102,17 +102,14 @@ function start() {
   });
   room.addEventListener("pointerleave", () => { near = 0; });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(room);
-  const still = () => calm.matches || document.documentElement.classList.contains("still");
   const frame = ms => {
     requestAnimationFrame(frame);
     if (!seen) return;
-    const box = show.getBoundingClientRect(), way = Math.max(0, Math.min(1, -box.top / (box.height - innerHeight))) * (N - 1);
-    const base = Math.floor(way), f = Math.max(0, Math.min(1, (way - base - .28) / .44)), goal = base + (still() ? Math.round(f) : f * f * (3 - 2 * f));
-    u.t.value = still() ? goal : u.t.value + (goal - u.t.value) * .14;
+    const still = resting(), way = hold(step(), .28), base = Math.floor(way), goal = base + smooth(way - base);
+    if (!still) speed.frame(ms - last);
+    u.t.value = still ? goal : u.t.value + (goal - u.t.value) * .14;
     if (Math.abs(u.t.value - goal) < .0015) u.t.value = goal;
-    const at = Math.round(way);
-    if (at !== now) { now = at; panels.forEach((p, i) => p.classList.toggle("on", i === at)); show.style.setProperty("--at", at); }
-    if (!still()) {
+    if (!still) {
       u.clock.value += Math.min(.05, (ms - last) / 1000) * 1.4;
       u.hand.value.x += (mx - u.hand.value.x) * .2; u.hand.value.y += (my - u.hand.value.y) * .2; u.hand.value.z += (near - u.hand.value.z) * .08;
       cloud.rotation.y += (-.62 + tx * .9 + Math.sin(ms * .0004) * .08 - cloud.rotation.y) * .06; cloud.rotation.x += (.2 + ty * .4 - cloud.rotation.x) * .06;
