@@ -9,7 +9,7 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `scene.js`: the 3D rope at the top of each page, and its journey on the home page
 * `blocks.js`: the 3D blocks on Services and Packages
 * `note.js`: sorts a typed note into a draft offer. Fixed rules and example prices sit on the first lines
-* `portrait.js`: the dot pictures on About and News. Add `data-photo="photo.jpg"` to the `photo` frame to use a real picture
+* `portrait.js`: the dot pictures on About and News. Each founder has a `photo` frame. Add `data-photo="photo.jpg"` to it to use a real picture
 * `hours.js`: the lost time calculator on Home. Weeks and hours a day sit on the first lines
 * `drawer.js` and `spring.js`: the booking panel and the spring that moves it
 * `studio.js`: light, colours, scroll steps and speed check shared by the 3D parts
