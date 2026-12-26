@@ -67,7 +67,8 @@ nav{display:none}
 @keyframes unfold{from{opacity:0;translate:0 -14px;filter:blur(8px)}}
 @media(min-width:1000px){
   #menu{display:none}nav{display:flex;gap:2px;margin-right:8px}.top{display:inline-flex;min-height:44px;padding:8px 18px;margin-right:4px;font-size:16px;white-space:nowrap}
-  nav a{padding:10px 13px;border-radius:99px;font-size:16px;text-decoration:none;transition:background-color .2s}
+  nav a{padding:10px 13px;border-radius:99px;font-size:16px;white-space:nowrap;text-decoration:none;transition:background-color .2s}
+  @media(max-width:1140px){nav a{padding-inline:8px;font-size:15px}nav{gap:0;margin-right:4px}.top{padding-inline:14px;font-size:15px}.brand{font-size:16px}}
   nav a:hover{background:var(--card)}nav [aria-current]{background:var(--card);color:var(--main);font-weight:600}
 }
 #pause{display:grid;place-items:center}
@@ -86,15 +87,15 @@ nav{display:none}
 .sub .intro{justify-content:flex-start;align-items:center}
 .knot{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(330px,44vh,560px)}
 .knot>svg{position:absolute;inset:0;width:100%;height:100%}
-.knot>svg path{fill:none;stroke:var(--main);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.knot>svg path{fill:none;stroke:var(--main);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
 .live .knot>svg{display:none}
 .knot>.wrap{position:relative;z-index:2;align-self:center;padding-block:36px}
 .mess{position:absolute;inset:0;z-index:2;pointer-events:none}
-.mess li{--size:clamp(58px,5vw,84px);position:absolute;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:28%;background:#fff;box-shadow:0 6px 24px var(--shade);rotate:var(--lean);transition:scale .4s var(--glide),opacity .3s;animation:bob 5s ease-in-out infinite alternate}
+.mess li{--size:clamp(52px,5vw,84px);position:absolute;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:28%;background:#fff;box-shadow:0 6px 24px var(--shade);rotate:var(--lean);transition:scale .4s var(--glide),opacity .3s;animation:bob 5s ease-in-out infinite alternate}
 .mess svg{width:58%;height:58%}.mess .m{fill:var(--main)}.mess .i{fill:var(--ink)}.mess .a{fill:var(--accent)}.mess .w{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mess li:nth-child(1){--lean:-8deg}.mess li:nth-child(2){--lean:7deg;animation-delay:-1.4s}.mess li:nth-child(3){--lean:-5deg;animation-delay:-3.1s}.mess li:nth-child(4){--lean:9deg;animation-delay:-4.2s}.mess li:nth-child(5){--lean:-7deg;animation-delay:-2.3s}
 @keyframes bob{to{translate:0 -10px}}.still .mess li{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.mess li{animation:none}}
-.mess li:nth-child(1){left:6%;top:12%}.mess li:nth-child(2){right:6%;top:20%}.mess li:nth-child(3){left:calc(50% - 29px);top:44%}.mess li:nth-child(4){left:7%;bottom:12%}.mess li:nth-child(5){right:8%;bottom:8%}
+.mess li:nth-child(1){left:5%;top:7%}.mess li:nth-child(2){left:24%;top:12%}.mess li:nth-child(3){left:4%;top:33%}.mess li:nth-child(4){left:17%;top:53%}.mess li:nth-child(5){left:5%;top:74%}
 .clear .mess{visibility:hidden;transition:visibility 0s .4s}.clear .mess li{scale:.4;opacity:0}
 .low{display:grid;gap:36px;align-items:end}.low>div{display:grid;gap:18px;justify-items:start}
 .quote{color:var(--main);font-size:clamp(30px,4vw,68px);font-weight:600;letter-spacing:-.035em;line-height:1;text-wrap:balance}
@@ -102,14 +103,14 @@ nav{display:none}
 .path li{position:relative;padding-left:46px}
 .path i{position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
 .live .path i{visibility:hidden}
-/* With the 3D rope, the text waits until the rope is out of the way. */
+/* With the 3D picture, the text waits until the threads are out of the way. */
 .live .knot .quote{opacity:calc((var(--pull,1) - .62)*8)}.live .knot .path :is(h3,p){opacity:calc((var(--pull,1) - .6 - var(--n,0)*.1)*11)}.path li:nth-child(2){--n:1}.path li:nth-child(3){--n:2}.path li:nth-child(4){--n:2.9}
 .path h3{font-size:clamp(20px,1.5vw,25px);letter-spacing:-.03em;line-height:1.2}.path p{margin-top:4px}
 @media(min-width:1000px){
   .low{grid-template-columns:1fr 1.7fr;gap:5vw}
   .home .knot:not(.clear){margin-top:-11vh;min-height:clamp(250px,40vh,540px)}
   .home .low .lead{max-width:21em}
-  .home .mess li:nth-child(1){left:46%;top:10%}.home .mess li:nth-child(2){right:7%;top:4%}.home .mess li:nth-child(3){left:62%;top:52%}.home .mess li:nth-child(4){left:31%;bottom:20%}.home .mess li:nth-child(5){right:5%;bottom:14%}
+  .home .mess li:nth-child(1){left:36%;top:6%}.home .mess li:nth-child(2){left:18%;top:33%}.home .mess li:nth-child(3){left:4%;top:52%}.home .mess li:nth-child(4){left:14%;top:82%}.home .mess li:nth-child(5){left:33%;top:74%}
   .path{grid-template-columns:repeat(4,1fr);gap:40px;margin-top:52px}.path li{padding:52px 0 0}.path i{top:0}
 }
 

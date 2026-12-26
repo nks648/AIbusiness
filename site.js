@@ -143,7 +143,7 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("open")) { openMenu(false); menu.focus(); } });
   matchMedia("(min-width:1000px)").addEventListener("change", () => openMenu(false));
 
-  /* Plan: the rope pulls itself straight when the visitor picks a problem. */
+  /* Plan: the threads pull themselves straight when the visitor picks a problem. */
   const knot = $(".knot");
   if (knot) {
     const hero = knot.closest("[data-rope]"), line = $("svg path", knot), picks = $$("#plan-picks button"), panels = $$(".panel", knot);
@@ -156,11 +156,11 @@
       if (panel) {
         const at = $$("i", panel).map(i => { const r = i.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
         const z = at[at.length - 1];
-        d = Math.abs(at[0][1] - z[1]) < 3 ? `M0 ${z[1]}H${b.width}` : `M${at[0]}L${z}`;
-      } else for (let n = 0; n <= 600; n++) {
-        const u = n / 600, v = 2 * u - 1, l = (1 - v ** 4) ** 3;
-        d += (n ? "L" : "M") + (b.width * (.5 + .5 * v ** 3) + l * Math.min(b.width * .37, 540) * (.6 * Math.sin(u * 47 + 1) + .4 * Math.sin(u * 19 + 2))).toFixed(1)
-          + " " + (b.height / 2 + l * b.height * .42 * (.6 * Math.cos(u * 47 + .2) + .4 * Math.sin(u * 29 + .6))).toFixed(1);
+        for (const k of [-2, -1, 0, 1, 2]) d += Math.abs(at[0][1] - z[1]) < 3 ? `M0 ${z[1] + k * 1.7}H${b.width}` : `M${at[0][0] + k * 1.7} ${at[0][1]}V${z[1]}`;
+      } else for (let k = -5; k <= 5; k++) for (let n = 0; n <= 300; n++) {
+        const u = n / 300, v = 2 * u - 1, l = (1 - v ** 4) ** 3;
+        d += (n ? "L" : "M") + (b.width * (.5 + .5 * v ** 3) + l * Math.min(b.width * .37, 540) * (.6 * Math.sin(u * 23 + 1 + k * .06) + .4 * Math.sin(u * 11 + 2 - k * .05))).toFixed(1)
+          + " " + (b.height / 2 + l * b.height * .42 * (.6 * Math.cos(u * 23 + .2 + k * .05) + .4 * Math.sin(u * 15 + .6 + k * .04))).toFixed(1);
       }
       line.setAttribute("d", d);
     };
@@ -173,7 +173,7 @@
       const time = resting() ? 0 : picked ? 1050 : 1700; picked = true; flat();
       const r = knot.getBoundingClientRect();
       if (r.top < 70 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - 90, behavior: resting() ? "auto" : "smooth" });
-      if (!time || hero.classList.contains("live")) return; // The 3D rope times the text itself.
+      if (!time || hero.classList.contains("live")) return; // The 3D picture times the text itself.
       const panel = panels.find(p => !p.hidden);
       $(".quote", panel).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: time * .45, fill: "backwards" });
       $$("li", panel).forEach((li, i) => $$("h3,p", li).forEach(el => el.animate(

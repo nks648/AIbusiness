@@ -6,7 +6,10 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `index.html`, `about.html`, `services.html`, `packages.html`, `news.html`, `contact.html`
 * `impressum.html` and `datenschutz.html`: legal drafts, not checked by a professional
 * `site.js`: language, menu and all small demos. Put the real booking link in `BOOKING_LINK` on the first lines
-* `scene.js`: the 3D rope at the top of each page, and its journey on the home page
+* `scene.js`: the moving picture at the top of each page, and the journey on the home page
+* `company.js`: the small firm in three sizes, on Home and Packages. All sizes and places sit in `PLANS` on the first lines
+* `threads.js`: the fine threads. Each page has its own shape
+* `core.js`: the AI cube, its glow, and the hand made of lines
 * `blocks.js`: the 3D blocks on Services and Packages
 * `note.js`: sorts a typed note into a draft offer. Fixed rules and example prices sit on the first lines
 * `portrait.js`: the dot pictures on About and News. Each founder has a `photo` frame. Add `data-photo="photo.jpg"` to it to use a real picture
@@ -14,7 +17,7 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `drawer.js` and `spring.js`: the booking panel and the spring that moves it
 * `studio.js`: light, colours, scroll steps and speed check shared by the 3D parts
 * `dots.js`: the dots on the home page that rebuild themselves while scrolling
-* `lib/` and `fonts/`: three.js (MIT) and Instrument Sans (OFL), stored here so nothing loads from other servers
+* `lib/` and `fonts/`: three.js (MIT), the shape of the hand (MIT, WebXR Input Profiles by Amazon) and Instrument Sans (OFL), stored here so nothing loads from other servers
 * `social.png`: preview image for shared links
 
 English text sits in the HTML. The German text sits next to it in `data-de`. Change both.

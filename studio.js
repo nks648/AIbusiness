@@ -13,8 +13,8 @@ export function makeRenderer(antialias = true) {
   return renderer;
 }
 
-export function light(renderer, scene) {
-  renderer.shadowMap.enabled = true;
+export function light(renderer, scene, shadows = true) {
+  renderer.shadowMap.enabled = shadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const studio = new THREE.Scene();
   studio.background = new THREE.Color(0x8d999c);
@@ -26,7 +26,7 @@ export function light(renderer, scene) {
   scene.environmentIntensity = .75;
   scene.add(new THREE.HemisphereLight(0xffffff, 0xffffff, 1));
   const sun = new THREE.DirectionalLight(0xffffff, 1.7);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.normalBias = 3;
+  sun.castShadow = shadows; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.normalBias = 3;
   scene.add(sun, sun.target);
   return sun;
 }
