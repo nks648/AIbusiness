@@ -4,16 +4,17 @@ import { makeRenderer, light, pace, steps, hold, resting, smooth, COLOUR } from 
 import { makeThreads, SHAPES } from "./threads.js";
 import { makeCube, makeGlow, makeHand, makeSpecks } from "./core.js";
 import { makeCompany } from "./company.js";
+import { makeHouse, CORE } from "./house.js";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 for (const el of document.querySelectorAll("[data-rope]")) {
   const trip = el.dataset.rope === "trip";
   if (trip && calm.matches) continue;
-  try { start(el, trip); } catch (e) { console.info("3D is not available, using the flat drawing.", e.message); }
+  try { start(el, trip); } catch (e) { el.classList.add("plain"); console.info("3D is not available, using the flat drawing.", e.message); }
 }
 
 function start(hero, trip) {
-  const area = hero.querySelector(".knot,.space") || hero, shape = hero.dataset.rope, home = shape === "knot", hello = shape === "cord", grows = shape === "grow", POINTS = 700, TAU = Math.PI * 2;
+  const area = hero.querySelector(".knot,.space") || hero, shape = hero.dataset.rope, home = shape === "knot", hello = shape === "cord", grows = shape === "grow", works = shape === "coil", POINTS = 700, TAU = Math.PI * 2;
   const renderer = makeRenderer(), canvas = renderer.domElement; canvas.className = "rope";
   const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 1, 0, -1, -3000, 3000), value = v => ({ value: v });
   const U = { box: value(new THREE.Vector4()), pull: value(new THREE.Vector4()), core: value(new THREE.Vector3(0, 0, 1)), full: value(new THREE.Vector2()), finger: value(new THREE.Vector2(-999, -999)), from: value([0, 1, 2, 3, 4].map(() => new THREE.Vector2())),
@@ -21,7 +22,9 @@ function start(hero, trip) {
   const small = innerWidth < 700, threads = makeThreads(SHAPES[shape], ...(home ? [small ? 110 : 190, small ? 240 : 340] : trip ? [small ? 28 : 44, small ? 480 : 640] : [small ? 80 : 130, small ? 170 : 260]), U);
   scene.add(threads);
 
-  let cube, glow, specks, hand, company, firms = [], beads = [];
+  const broad = () => innerWidth >= 900 || innerWidth > innerHeight * 1.2; // Three rooms side by side, or two on a narrow screen.
+  function raise() { const core = house?.core || makeCube(renderer), old = house; house = Object.assign(makeHouse(U.ratio, broad()), { core, broad: broad() }); scene.add(house, core); if (old) { scene.remove(old); for (const m of old.children) { m.geometry.dispose(); m.material.dispose(); m.material.uniforms.map?.value.dispose(); } } }
+  let cube, glow, specks, hand, company, firms = [], house, signs = [], hot = -1, beads = [];
   if (home) {
     light(renderer, scene, false);
     cube = makeCube(renderer); glow = makeGlow(); specks = makeSpecks(small ? 40 : 70, U); company = makeCompany(U.ratio); scene.add(glow, specks, company, cube); glow.material.uniforms.full = U.full;
@@ -30,6 +33,10 @@ function start(hero, trip) {
   if (grows) { // Three firms from small to large, each with its own cube.
     light(renderer, scene, false); let around;
     firms = [0, 1, 2].map(i => { const firm = makeCompany(U.ratio, i), c = makeCube(renderer, around); around = c.material.envMap; firm.core = c; scene.add(firm, c); return firm; });
+  }
+  if (works) { // An office with six rooms. Every room has a link in the page.
+    light(renderer, scene, false); raise(); signs = [...hero.querySelectorAll(".rooms a")];
+    signs.forEach((a, i) => { for (const e of ["pointerenter", "focus"]) a.addEventListener(e, () => { hot = i; dirty = true; }); for (const e of ["pointerleave", "blur"]) a.addEventListener(e, () => { hot = -1; dirty = true; }); });
   }
   if (home || hello) makeHand(hello ? "lib/hello.bin" : "lib/hand.bin", U.ratio).then(h => { hand = h; scene.add(h); dirty = true; }).catch(() => {});
   hero.prepend(canvas); hero.classList.add("live");
@@ -53,13 +60,14 @@ function start(hero, trip) {
     W = h.width; H = h.height; U.full.value.set(W, H); frame(h);
     // While the threads are pulled straight, the start stays where it was.
     if (!(home && goal && kept)) {
-      box = { x: 0, y: a.top - h.top, w: W, h: a.height }; U.box.value.set(0, box.y, W, box.h); U.near.value = box.h; kept = true;
+      box = { x: 0, y: a.top - h.top, w: W, h: a.height, edge: a.left - h.left }; U.box.value.set(0, box.y, W, box.h); U.near.value = box.h; kept = true;
       const wide = W >= 1000;
       if (home) {
         const unit = Math.max(78, Math.min(175, box.h * .36, W * .26)); U.core.value.set(W * (wide ? .7 : .6), box.y + box.h * (wide ? .42 : .36), unit);
         hero.querySelectorAll(".mess li").forEach((li, i) => U.from.value[i].set(li.offsetLeft + li.offsetWidth / 2, box.y + li.offsetTop + li.offsetHeight / 2));
       } else if (grows) {
         const unit = wide ? Math.min(W / 6.7, box.h * .5) : Math.min(W / 4.5, box.h * .23), at = wide ? [[.13, .74], [.4, .6], [.76, .42]] : [[.2, .86], [.42, .57], [.66, .25]]; U.core.value.set(0, 0, unit); at.forEach(([x, y], i) => U.from.value[i].set(W * x, box.y + box.h * y));
+      } else if (works) { if (house.broad !== broad()) raise(); const unit = Math.min((W - (wide ? 80 : 34)) / (house.half * 2 + (house.broad ? 1.3 : .12)), box.h / (house.top + .56)); U.core.value.set(W / 2, box.y + box.h * (house.broad ? .465 : .485), Math.min(unit, 340));
       } else if (hello) U.core.value.set(W * (wide ? .74 : .5), box.y + box.h * .43, 100);
     }
     U.slim.value = W < 700 ? 2 : 2.6;
@@ -113,16 +121,16 @@ function start(hero, trip) {
     all.forEach((r, i) => U.roads.value.image.data.set(r, i * POINTS * 4)); U.roads.value.needsUpdate = true; U.last.value = route.length - 1;
   }
 
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), mirror = new THREE.Matrix4();
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), V = new THREE.Vector3(), glows = [1, 1, 1, 1, 1, 1], mirror = new THREE.Matrix4();
   function pose(clock, moving) {
     const core = U.core.value, turn = U.turn.value - .4, tilt = U.tilt.value - .15, german = document.documentElement.lang === "de" ? 1 : 0;
-    for (const c of [cube, ...firms.map(f => f.core)]) if (c) c.look.german.value = german;
+    for (const c of [cube, house?.core, ...firms.map(f => f.core)]) if (c) c.look.german.value = german;
     if (home) {
       // First the business, then AI: the company grows, the cube comes down into the hall, the lights go on.
       const t = moving ? clock : 99, show = smooth(t / 1.3), drop = smooth((t - 1.1) / 1.1), lit = smooth((t - 2) / .8), unit = core.z, bob = Math.sin(clock * .9) * unit * .02;
       const first = from === 0, on = goal ? (first ? smooth((straight - .3) / .55) : 1) : 0, gone = goal ? smooth(first ? straight * 2.6 : 1) : 0; U.lit.value = goal ? Math.max(lit, on) : lit;
       E.set(.44 + tilt * .7, -.52 + Math.sin(clock * .4) * .05 + turn, 0); Q.setFromEuler(E); P.set(core.x, -(core.y + unit * .34 + bob + gone * 50), 60);
-      const c = company.look; c.put_.value.compose(P, Q, S.setScalar(unit)); c.unit.value = unit; c.show.value = show; c.lit.value = lit * (1 + .04 * Math.sin(clock * 1.7)); c.land.value = drop ** 3 * (1 - on); c.see.value = 1 - gone; company.visible = gone < 1;
+      const c = company.look; c.put_.value.compose(P, Q, S.setScalar(unit)); c.unit.value = unit; c.show.value = show; c.lit.value[0] = lit * (1 + .04 * Math.sin(clock * 1.7)); c.land.value = drop ** 3 * (1 - on); c.see.value = 1 - gone; company.visible = gone < 1;
       const home3 = S.copy(company.heart).setY(company.heart.y + (1 - drop) * 1.25).applyMatrix4(c.put_.value), size = unit * company.cube * (1 - on) + Math.min(44, W < 700 ? 38 : 44) * on, to = stops ? stops[1] : [core.x, core.y];
       cube.visible = drop > 0 || on > 0; cube.position.set(home3.x + (to[0] - home3.x) * on, home3.y + (-to[1] - home3.y) * on + Math.sin(Math.PI * on) * 60, home3.z + (200 - home3.z) * on); cube.scale.setScalar(size * Math.max(on, Math.min(1, drop * 4))); cube.look.size.value = size;
       cube.rotation.set(E.x * (1 - on) + .3 * on, E.y * (1 - on) - .4 * on + (on + 1 - drop) * TAU, 0); cube.updateMatrix(); cube.look.turned.value.extractRotation(cube.matrix); cube.look.heat.value = 1 + .3 * Math.sin(clock * 1.7);
@@ -136,9 +144,16 @@ function start(hero, trip) {
     }
     firms.forEach((firm, i) => {
       const t = moving ? clock - .2 - i * .5 : 99, unit = core.z, at = U.from.value[i], c = firm.look, lit = smooth((t - 1.4) / .7), drop = smooth((t - .6) / 1), cube = firm.core, size = unit * firm.cube;
-      E.set(.44 + tilt * .7, -.52 + Math.sin(clock * .4 + i) * .05 + turn, 0); c.put_.value.compose(P.set(at.x, -at.y - unit * .1 + Math.sin(clock * .8 + i * 1.7) * unit * .025, 200 - i * 100), Q.setFromEuler(E), S.setScalar(unit)); c.unit.value = unit; c.show.value = smooth(t / 1.1); c.lit.value = lit; c.land.value = drop ** 3;
+      E.set(.44 + tilt * .7, -.52 + Math.sin(clock * .4 + i) * .05 + turn, 0); c.put_.value.compose(P.set(at.x, -at.y - unit * .1 + Math.sin(clock * .8 + i * 1.7) * unit * .025, 200 - i * 100), Q.setFromEuler(E), S.setScalar(unit)); c.unit.value = unit; c.show.value = smooth(t / 1.1); c.lit.value[0] = lit; c.land.value = drop ** 3;
       cube.visible = drop > 0; cube.position.copy(firm.heart).setY(firm.heart.y + (1 - drop) * 1.5).applyMatrix4(c.put_.value); cube.scale.setScalar(size * Math.min(1, drop * 3)); cube.look.size.value = size; cube.rotation.set(E.x, E.y + (1 - drop) * TAU, 0); cube.updateMatrix(); cube.look.turned.value.extractRotation(cube.matrix); cube.look.heat.value = 1;
     });
+    if (house) { // Monday morning: the house is built, the cube starts, then the lights go on in one room after another.
+      const t = moving ? clock : 99, unit = core.z, c = house.look, cube = house.core, size = unit * house.cube, drop = smooth((t - 1) / .7);
+      E.set(.2 + tilt * .35, -.3 + Math.sin(clock * .35) * .025 + Math.max(-.42, Math.min(.42, turn)), 0); Q.setFromEuler(E); const middle = V.set(0, house.top / 2 + .06, 0).multiplyScalar(unit).applyQuaternion(Q); c.put_.value.compose(P.set(core.x - middle.x, -core.y - middle.y, 60), Q, S.setScalar(unit));
+      c.unit.value = unit; c.clock.value = clock; c.show.value = smooth(t / 1.2); c.land.value = 1; for (let i = 0; i < 6; i++) { const own = i === CORE, go = own ? smooth((t - 1.5) / .5) : smooth((t - 1.9 - i * .32) / .7); c.flow.value[i] = go; const on = own ? go : smooth((t - 2.4 - i * .32) / .45); glows[i] += ((hot < 0 ? 1 : hot === i ? 1.25 : own ? 1 : .3) - glows[i]) * (moving ? .14 : 1); if (Math.abs(glows[i] - 1) > .004) dirty = true; c.lit.value[i] = on * glows[i]; }
+      cube.visible = drop > 0; cube.position.copy(house.heart).setY(house.heart.y + (1 - drop) * .16 + Math.sin(clock * 1.1) * .008).applyMatrix4(c.put_.value); cube.scale.setScalar(size * Math.max(.001, drop)); cube.look.size.value = size; cube.rotation.set(E.x, E.y + (1 - drop) * TAU / 2, 0); cube.updateMatrix(); cube.look.turned.value.extractRotation(cube.matrix); cube.look.heat.value = 1 + .25 * Math.sin(clock * 1.7);
+      signs.forEach((a, i) => { V.set(...house.signs[i]).applyMatrix4(c.put_.value); a.style.setProperty("--x", (V.x - box.edge).toFixed(1) + "px"); a.style.setProperty("--y", (-V.y - box.y).toFixed(1) + "px"); });
+    }
     if (hello && hand) {
       const unit = Math.min(box.h * .37, W * .42), wave = Math.sin(clock * 2.1) * .16 * (.55 + .45 * Math.sin(clock * .5)); hand.look.unit.value = unit; hand.look.warm.value = 0; hand.look.grip.value = .5 + .5 * Math.sin(clock * 2.1 + 1);
       E.set(0, turn * .6, -Math.PI / 2 + wave + tilt * .2, "ZYX"); Q.setFromEuler(E); mirror.makeRotationX(Math.PI / 2); hand.look.fade.value.set(.85, 1.5); M.compose(P.set(core.x, -core.y, 0), Q, S.setScalar(unit)); hand.look.put_.value.copy(M).multiply(mirror); hand.look.lamp.value.set(0, 0, 1e5, 1);
@@ -157,7 +172,7 @@ function start(hero, trip) {
     if (trip && shown) { const want = hold(step(), .2); way = moving ? way + (want - way) * Math.min(1, dt * 9) : want; if (Math.abs(way - want) < .001) way = want; if (way !== u.way.value) settle = now + 900; if (now < settle) dirty = true; u.way.value = way; hero.closest(".show").dataset.drawn = way; }
     if (!held) {
       turnTo += spin * dt; spin *= Math.exp(-dt * 1.5);
-      if (home || hello || trip || grows) { const rest = .4 + (home || grows ? Math.round((turnTo - .4) / TAU) * TAU : 0); if (Math.abs(spin) < 2) turnTo += (rest - turnTo) * Math.min(1, dt * 2.2); } // The cube always comes back to its front.
+      if (home || hello || trip || grows || works) { const rest = .4 + (home || grows ? Math.round((turnTo - .4) / TAU) * TAU : 0); if (Math.abs(spin) < 2) turnTo += (rest - turnTo) * Math.min(1, dt * 2.2); } // The cube always comes back to its front.
     }
     u.turn.value += (turnTo - u.turn.value) * (held || Math.abs(spin) > .2 ? .4 : .08); u.tilt.value += (tiltTo - u.tilt.value) * .08;
     u.touch.value += (touchTo - u.touch.value) * .09; u.finger.value.x += (handTo[0] - u.finger.value.x) * .22; u.finger.value.y += (handTo[1] - u.finger.value.y) * .22;

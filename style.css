@@ -83,6 +83,16 @@ nav{display:none}
 .sub>.wrap{flex:1;display:flex;flex-direction:column}
 .space{flex:1;min-height:clamp(240px,36vh,420px)}
 .sub:not(.live) .space{min-height:60px}
+.sub.plain{min-height:0} /* No 3D on this device: no empty space either. */
+/* The office on Services: one link for each room. Without 3D they form a plain row. */
+.rooms{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:24px 0;list-style:none}
+.rooms a{position:relative;display:block;padding:9px 16px;border-radius:99px;background:var(--card);color:var(--main);font-size:16px;font-weight:600;line-height:1.25;text-decoration:none;white-space:nowrap;transition:color .2s,background-color .2s}
+.rooms a::after{content:"";position:absolute;inset:-7px 0}
+.live .space:has(.rooms){position:relative;-webkit-user-select:none;user-select:none;min-height:clamp(400px,54vh,640px)}
+.live .rooms{display:block;padding:0}
+.live .rooms a{-webkit-user-drag:none;position:absolute;left:var(--x,50%);top:var(--y,50%);translate:0 -50%;padding:6px 14px;background:#fff;box-shadow:0 0 0 1px var(--rule),0 3px 10px rgb(20 83 60/.12)}
+.rooms a:is(:hover,:focus-visible){background:var(--main);color:#fff}
+@media(max-width:699px){.live .rooms a{padding:6px 13px;font-size:14px}}
 .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 56px}
 .sub .intro{justify-content:flex-start;align-items:center}
 .knot{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(330px,44vh,560px)}

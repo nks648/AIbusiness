@@ -8,6 +8,8 @@ The 3D parts need a web server, for example `python3 -m http.server`. GitHub Pag
 * `site.js`: language, menu and all small demos. Put the real booking link in `BOOKING_LINK` on the first lines
 * `scene.js`: the moving picture at the top of each page, and the journey on the home page
 * `company.js`: the small firm in three sizes, on Home and Packages. All sizes and places sit in `PLANS` on the first lines
+* `house.js`: the cut open office on Services. Each room shows one service and has a link in the page. The order of the rooms sits in `PLANS`
+* `model.js`: the drawing box for both: faces, fine lines, furniture shapes and people
 * `threads.js`: the fine threads. Each page has its own shape
 * `core.js`: the AI cube, its glow, and the hand made of lines
 * `blocks.js`: the 3D blocks on Services and Packages
